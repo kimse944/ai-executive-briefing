@@ -1,0 +1,142 @@
+{
+  "colophon": "Every item links to the report it rests on. Figures are as reported by the cited source, and vendor claims are labelled as such. Compiled by Claude.",
+  "date": "2026-11-16",
+  "intro": "This week, a lot of AI moved closer to the customer's own infrastructure. Anthropic will now let companies run its agent system inside their own cloud. Databricks wants its agent working in the background on your data platform. EU leaders spent a day talking about building Europe's own AI capacity. The catch is that whoever runs the agent also carries the work and the blame when it goes wrong. An attack tool that walked through AWS with stolen keys shows what that means in practice.",
+  "items": [
+    {
+      "caveat": "Benchmark scores are Google's own figures as reported in its launch post; SiliconANGLE notes they were not independently replicated. Google does not label the release as GA or preview.",
+      "news": "On 12 November Google launched Gemini 4 Hydrogen at $1.50 per million input tokens and $7.50 per million output tokens, with a 1-million-token context window. Google positions it as the routine 'execution' model, with Gemini 4 Carbon and Argon kept for harder reasoning. Google reports a score of 51 on the Artificial Analysis Intelligence Index at default settings, one point above Argon, and says it finishes tasks about 2.5 times faster than Gemini 3.8 Flash.",
+      "sources": [
+        {
+          "label": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/"
+        },
+        {
+          "label": "SiliconANGLE",
+          "url": "https://siliconangle.com/2026/11/12/google-releases-gemini-4-hydrogen-a-lower-cost-model-said-to-outscore-argon/"
+        }
+      ],
+      "tag": "Frontier models",
+      "tagType": "frontier",
+      "title": "Google releases Gemini 4 Hydrogen, a cheaper model for everyday agent work",
+      "why": "Labs now sell two tiers: a cheap model for most steps and an expensive one for the hard parts. For a data team building agents, that makes routing a design decision. Send routine SQL generation or summarising to the cheap tier and save the expensive model for the few steps that need it. Argon's introductory price also doubles after 30 November, so check any cost estimates that assume launch pricing."
+    },
+    {
+      "caveat": "Private beta, access through Anthropic account teams. The credential proxy covers only MCP tools and supported API calls; other services an agent reaches need separate review.",
+      "news": "On 12 November Anthropic opened a private beta of self-hosted Claude Managed Agents. Customers can now run the agent server, its PostgreSQL database, the tool-running workers, credentials and session history in their own cloud or data centre. The model itself still runs outside the customer's network, through Anthropic, Amazon Bedrock, Google, Microsoft Foundry or a customer gateway. Every agent step is logged and can be exported through OpenTelemetry, an open standard for monitoring data.",
+      "sources": [
+        {
+          "label": "Help Net Security",
+          "url": "https://www.helpnetsecurity.com/2026/11/12/anthropic-self-hosted-claude-managed-agents/"
+        }
+      ],
+      "tag": "Enterprise agents",
+      "tagType": "enterprise",
+      "title": "Anthropic lets companies run Claude Managed Agents in their own cloud",
+      "why": "This answers a common objection from IT security: where do the agent's history and credentials live? The price is operational work. Your team patches the server, runs the database and gets the firewall allowlist right. Before choosing this over the hosted version, check whether you have people to operate it. A small analytics team may be better off with the hosted service and a clear data agreement."
+    },
+    {
+      "caveat": "Based on a single vendor research report as relayed by The Hacker News. The number of affected organisations was not stated, and how the AWS keys were obtained is unknown.",
+      "news": "Arctic Wolf Labs linked intrusions to AntiFox, an AI-driven autonomous penetration-testing tool published on GitHub, The Hacker News reported on 11 November. In some attacks the operator started with a valid AWS credential, probed 18 services including IAM, S3, Secrets Manager and Bedrock, and in at least some cases read a production secret. AWS said its services were not compromised and that the credentials came from customers' own compromised applications.",
+      "sources": [
+        {
+          "label": "The Hacker News",
+          "url": "https://thehackernews.com/2026/11/antifox-ai-pentesting-platform-linked.html"
+        }
+      ],
+      "tag": "Safety & security",
+      "tagType": "security",
+      "title": "An open-source AI hacking tool reached production secrets with stolen AWS keys",
+      "why": "Automated tools do not need new tricks. They test every permission a leaked key has, quickly. Any long-lived access key in a config file, a pipeline variable or an old notebook is the real exposure. Ask your data engineers to list service credentials for Snowflake, cloud storage and ETL tools, remove the ones nobody uses, and narrow the rest to least privilege."
+    },
+    {
+      "caveat": "Informal meeting with no binding outcome. Figures are as reported by EU Alive from leaders' remarks; the Council's own page was a pre-meeting announcement.",
+      "news": "EU heads of government met informally in Dublin on 13 November for their first in-depth discussion of AI, with Mistral's Arthur Mensch and Geoffrey Hinton as guests. Commission President von der Leyen said 37% of EU businesses used AI in 2025, with Finland leading at 66%, and put the investment needed for technological sovereignty at a minimum of €500 billion. The meeting produced no formal conclusions; the Commission is to follow up with financing proposals, and AI returns at a leaders' retreat on 5 February 2027.",
+      "sources": [
+        {
+          "label": "EU Alive",
+          "url": "https://eualive.net/eu-leaders-hold-first-high-level-ai-talks-in-dublin/"
+        },
+        {
+          "label": "FinChannel",
+          "url": "https://finchannel.com/eu-leaders-put-ai-sovereignty-computing-capacity-and-safeguards-on-dublin-agenda/141447/world-2/europe/2026/11"
+        }
+      ],
+      "tag": "Policy & regulation",
+      "tagType": "policy",
+      "title": "EU leaders hold their first summit on AI and talk about sovereignty",
+      "why": "Nothing changed legally this week. The direction matters for planning, though. EU money and political pressure are moving toward European compute and models. Expect more 'sovereign' options from vendors and more questions from procurement about where data is processed. The AI Act's marking requirement for some synthetic content applies from 2 December 2026 for systems already on the market, so check whether any customer-facing generated content falls under it."
+    },
+    {
+      "caveat": "IPO figures come from the prospectus terms as reported by The Next Web, citing Reuters; final pricing is not set. TNW reports valuation guidance fell from near $2 trillion about six weeks earlier.",
+      "news": "Nvidia said on 12 November that Jensen Huang had resigned as CEO and board member with immediate effect, without giving a reason. CFO Colette Kress is interim CEO and Harvey Jones becomes the board's first chair; results are still due on 17 November. A day earlier Anthropic set its IPO range at $70 to $78 a share for 825 million shares, valuing it at about $1.4 trillion fully diluted at the top of the range, with Nasdaq trading under ANT expected from 19 November.",
+      "sources": [
+        {
+          "label": "Nvidia (SEC filing)",
+          "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm"
+        },
+        {
+          "label": "The Next Web",
+          "url": "https://thenextweb.com/news/anthropic-ipo-terms-1-4-trillion-valuation"
+        }
+      ],
+      "tag": "Market & economics",
+      "tagType": "economics",
+      "title": "Nvidia's CEO resigns as Anthropic sets terms for a $1.4 trillion IPO",
+      "why": "Two of the companies at the centre of AI spending face a test in the same week. If public markets value Anthropic below its private-round talk, or Nvidia's results disappoint, expect vendors to push harder on revenue: higher list prices, fewer discounts and more pressure to commit. Avoid multi-year AI commitments signed this month on the assumption that today's prices will hold."
+    },
+    {
+      "caveat": "Vendor announcement; the always-on features are not yet in preview. Customer results (HelloFresh's 75% time saving) are Databricks' claims, and TechCrunch's hands-on view was a single CEO demo.",
+      "news": "On 11 November Databricks announced a second-generation 'always-on' Genie that runs in the background on its own compute. Users give it a goal, and it splits the work across sub-agents, chases missing inputs and flags decisions in an inbox. Genie and Genie Ontology, a layer of business definitions, are generally available; always-on Genie, Genie Search and Ontology Manager are only announced as coming to preview. Actions stay inside Unity Catalog permissions, and admins can cap spend per team or user.",
+      "sources": [
+        {
+          "label": "Databricks",
+          "url": "https://databricks.com/company/newsroom/press-releases/databricks-launches-new-always-genie-autonomous-ai-complex"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/11/databricks-new-ai-agent-tells-ceo-ali-ghodsi-the-unvarnished-truth"
+        }
+      ],
+      "tag": "Analytics lens",
+      "tagType": "analytics",
+      "title": "Databricks wants Genie to work through analysis tasks on its own",
+      "why": "This shifts the analyst's job from answering questions to supervising an agent that keeps asking them. The real dependency is the business-definition layer: an agent tracking 'margin' every week is only as good as the agreed definition behind it. This is the same point as Snowflake's business ontology in the 9 November edition. Any team on Snowflake or Power BI faces the same choice: put certified definitions in place before letting an agent run unattended."
+    }
+  ],
+  "number": 11,
+  "questions": [
+    {
+      "label": "Definitions",
+      "text": "If an always-on agent tracked our top five KPIs every week, which of those definitions would we be willing to certify today, and who would sign off?"
+    },
+    {
+      "label": "Hosting",
+      "text": "Do our security requirements really demand self-hosting agents, or would a hosted service with a clear data agreement meet them with less work for us?"
+    }
+  ],
+  "reflection": {
+    "paragraphs": [
+      "On 2 November we looked at owning the parts you depend on, when Mistral released model weights you could host. This week the same idea moved up a layer, from the model to the agent around it. Anthropic will let you host the agent server and its history. Databricks runs Genie inside your own platform under your own permissions. EU leaders talk about owning compute at continental scale. In each case the offer is control: your network, your logs, your budget caps.",
+      "Control has a running cost that launch posts rarely mention. The AntiFox case shows what happens when credentials sit in the wrong place. The attackers needed no clever exploit. They took a valid key and tried every door. A self-hosted agent with a sloppy allowlist or a long-lived key is the same risk, with your name on it. Since 5 November we have tracked how the bills for AI are growing. Operating it yourself adds staff time to that bill, and staff time is the scarcest resource in a small team.",
+      "Meanwhile, the two-tier pricing in Google's launch and the market nerves around Nvidia and Anthropic point the same way. AI capacity is getting cheaper per task at the bottom, while the companies selling it need large revenues to justify their valuations. Expect cheaper basic models alongside more pressure to sign bigger, longer contracts."
+    ],
+    "takeaways": [
+      {
+        "label": "Count operating effort",
+        "text": "Before choosing a self-hosted agent option, write down who patches it, who watches its logs and who owns the firewall rules, and pick hosted if those names are missing."
+      },
+      {
+        "label": "Clean up service keys",
+        "text": "Inventory long-lived credentials used by data pipelines and BI tools this month and retire or narrow any that are unused or over-privileged."
+      },
+      {
+        "label": "Route by task",
+        "text": "Design agent workflows so routine steps go to the cheap model tier, and measure cost per completed task rather than per token."
+      }
+    ],
+    "title": "Owning the agent means operating it"
+  },
+  "subtitle": "Google's cheaper workhorse model, Claude agents you host yourself, an attack tool that used stolen AWS keys, EU leaders' first AI summit, a week of shocks for AI's biggest stocks, and Databricks' always-on analyst.",
+  "title": "Who Runs the Agent"
+}

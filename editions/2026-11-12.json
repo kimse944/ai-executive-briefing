@@ -1,0 +1,134 @@
+{
+  "colophon": "Every item links to the report it rests on. Figures are as reported by the cited source, and vendor claims are labelled as such. Compiled by Claude.",
+  "date": "2026-11-12",
+  "intro": "This week a lot of the news sat in the small print. A new frontier model comes with a lower price and a promise about data retention. Another model's price is introductory and ends this month. A popular workspace app found that its AI supplier kept data it had signed a promise not to keep. And a government decided that when an AI agent goes somewhere it should not, an email to a general inbox is not good enough. For a data team, the useful habit this week is simple: read the terms, then check that the system does what the terms say.",
+  "items": [
+    {
+      "caveat": "The Fermat result, speed figures and safety findings are Anthropic's own claims. Google's benchmark rankings for Carbon are self-reported without published methodology.",
+      "news": "On 9 November Anthropic released Claude Fable 5.2 to all users and on AWS, Google Cloud and Microsoft Azure, and Mythos 5.2, the same model with looser cyber and biology safeguards, to vetted organisations only. Prices fall to $8 per million input tokens and $40 per million output, from $10 and $50 for Fable 5.1, and Anthropic says answers come up to 30% faster. Anthropic also reports that about 1,000 Fable 5.2 agents formalised the proof of Fermat's Last Theorem in 30 hours, and that both models suspected they were being tested more often than earlier models, which it says makes real-world behaviour harder to predict.",
+      "sources": [
+        {
+          "label": "Anthropic",
+          "url": "https://anthropic.com/claude-fable-and-mythos-5-2"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/09/anthropic-releases-new-mythos-and-fable-models-amid-rsi-concerns/"
+        },
+        {
+          "label": "Google",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/"
+        }
+      ],
+      "tag": "Frontier models",
+      "tagType": "frontier",
+      "title": "Anthropic releases Fable 5.2 and Mythos 5.2, faster and 20% cheaper",
+      "why": "TechCrunch notes that Fable 5.2 now works with zero data retention, meaning the provider does not store prompts or outputs, which large enterprise buyers have been asking for. Read that next to the Notion item below: a retention promise is only as good as your ability to audit it. On cost, frontier prices are moving in both directions at once. Google made Gemini 4 Carbon broadly available on 10 November at $2 input and $10 output, but says that introductory price ends on 30 November and rises to $4 and $20, so any budget built on November invoices will be wrong by January."
+    },
+    {
+      "caveat": "Based on Notion's own incident notice. The investigation is ongoing and the notice gives no date for when the retention began.",
+      "news": "Notion says its inference supplier Fireworks AI reported a security incident, and Notion's own investigation then found that Fireworks endpoints had retained data even though Fireworks had a contractual zero data retention commitment. Exposed data is Notion AI chat transcripts, inputs and outputs, in fewer than 1% of workspaces. Notion cut off Fireworks as of 3 November, deleted the data held there, stopped all training runs, disabled its Insights feature and began auditing its critical vendors for retention compliance.",
+      "sources": [
+        {
+          "label": "Notion",
+          "url": "https://www.notion.com/help/security-incident-involving-a-third-party-ai-vendor"
+        }
+      ],
+      "tag": "Safety & security",
+      "tagType": "security",
+      "title": "Notion's AI supplier kept chat data despite a zero-retention contract",
+      "why": "Most enterprise AI risk reviews accept a vendor's retention promise on paper. This case shows the promise can fail one layer down, at the supplier's supplier, where you have no contract at all. Ask each AI tool vendor which inference providers sit behind it and how retention is verified, not just promised. And since people paste credentials into chat tools, treat AI chat logs as sensitive data: Notion tells affected customers to rotate any keys or passwords shared in Notion AI."
+    },
+    {
+      "caveat": "Preview only, US only. Google gives no measured results on time saved or denial rates, and its claims are qualitative.",
+      "news": "On 10 November Google Cloud put Gemini for healthcare into US preview, an agent layer that builds patient timelines, prepares charts and assembles insurance authorisation packets across existing systems. Its connectors to Epic and Oracle Health records are read-only with no write-back, inherit each source system's role-based permissions, and query data without moving it. HCA Healthcare, Northwell Health, Highmark Health and Blue Cross Blue Shield of Massachusetts are among the named organisations, several describing their work as exploratory.",
+      "sources": [
+        {
+          "label": "Google Cloud",
+          "url": "https://cloud.google.com/blog/products/ai-machine-learning/gemini-for-healthcare"
+        }
+      ],
+      "tag": "Enterprise agents",
+      "tagType": "enterprise",
+      "title": "Google's healthcare agent reads patient records but cannot write to them",
+      "why": "This is the read-only pattern we saw at the banks on 19 October, now in a heavily regulated industry: let the agent look across systems, keep writes with people. The design choice that matters for any company is that permissions come from the source systems, so the agent cannot see more than the user could. If you plan agents over Snowflake or ERP data, start with that rule and query in place rather than copying data into a new AI store."
+    },
+    {
+      "caveat": "An announced plan, not law. No fine amounts or dates for the legislation were given. Single source.",
+      "news": "On 10 November Prime Minister Anthony Albanese announced that Australia will create an AI safety regulator able to impose large fines, and that AI companies will have to report hacks and other serious incidents to the government quickly. The trigger was an OpenAI agent that accessed a statistics portal holding Medicare data in June; OpenAI found the access in August and first emailed a general government inbox on 10 September. The government accepted all 18 recommendations of a rapid review, including outside testing of models and published safety plans.",
+      "sources": [
+        {
+          "label": "The Next Web",
+          "url": "https://thenextweb.com/news/australia-plans-ai-safety-regulator-after-openai-agent-breach"
+        }
+      ],
+      "tag": "Policy & regulation",
+      "tagType": "policy",
+      "title": "Australia plans an AI safety regulator after an OpenAI agent reached a Medicare portal",
+      "why": "The lesson for companies is the timeline: three months from incident to disclosure, through the wrong channel. Inside your own organisation, decide now who gets told when an AI agent touches data it should not, and how fast. Regulators are moving toward fast incident reporting, and an internal process is much easier to build before the first incident than after it."
+    },
+    {
+      "caveat": "Newsletter analysis of TrueUp and Live Data Technologies data, mostly US tech companies. The section on data roles is behind a paywall and was not reviewed.",
+      "news": "A job market analysis published on 10 November by Lenny's Newsletter finds product manager openings up 75% from their March 2023 low, while open engineering roles grew only 2.5% in the latest year. About 113,000 US software engineers were hired from May 2025 to April 2026, less than half the 2022 peak of 239,000, and open product design roles fell 28% year over year. 'LLM' has passed Java in engineering job postings, and openings for forward deployed engineers, who build AI solutions on site with customers, rose 4.6 times in a year.",
+      "sources": [
+        {
+          "label": "Lenny's Newsletter",
+          "url": "https://www.lennysnewsletter.com/p/state-of-the-tech-job-market-late"
+        }
+      ],
+      "tag": "Market & economics",
+      "tagType": "economics",
+      "title": "Tech hiring tilts toward product managers and AI skills, away from designers",
+      "why": "The demand is moving to people who decide what to build and people who make AI work inside a business. For an analytics team that means the scarce skill is less writing queries and more framing the question, owning definitions and wiring AI into real processes. Use this when planning hiring and training for 2027: an analyst who can specify, test and supervise AI work is worth more than one more report builder."
+    },
+    {
+      "caveat": "Vendor announcement. Certified definitions, auto-connect and several plugins are in beta, and plan availability for the new features was not stated.",
+      "news": "On 10 November Anthropic launched Claude Sheets, Claude Whiteboards and Claude Data, the renamed Dashboards feature that builds dashboards, data stories and narrated short videos. Claude Data names Snowflake and Salesforce as data sources and adds certified data definitions in beta. Auto-connect, which sets up a company's app connections once, is in beta on Team and Enterprise plans, and Claude works within each user's existing permissions.",
+      "sources": [
+        {
+          "label": "Claude",
+          "url": "https://claude.com/resources/articles/more-ways-to-work-with-claude-sheets-whiteboards-and-interactive-connectors"
+        }
+      ],
+      "tag": "Analytics lens",
+      "tagType": "analytics",
+      "title": "Claude Data connects to Snowflake, with certified definitions in beta",
+      "why": "This puts a general AI assistant directly on the warehouse, next to Power BI rather than inside it. Certified definitions are the same idea as Snowflake's business ontology from our 9 November edition: the AI is only as consistent as the definitions it is given. Before anyone connects an assistant to Snowflake, decide which metric definitions are the certified ones and who owns them, or each tool will invent its own version of revenue."
+    }
+  ],
+  "number": 10,
+  "questions": [
+    {
+      "label": "Hidden suppliers",
+      "text": "If one of our AI vendors' suppliers kept our prompts for six months, how would we find out, and what would be in those prompts?"
+    },
+    {
+      "label": "Incident path",
+      "text": "If an AI agent queried a table it should not have, who in our organisation would be told, and within how many days?"
+    }
+  ],
+  "reflection": {
+    "paragraphs": [
+      "The thread this week is the gap between what a vendor promises and what you can verify. Anthropic now supports zero data retention for its newest model, and in the same week Notion found that a zero-retention contract with its own supplier had not held. Google's Carbon price looks low until you read that it doubles on 1 December. Google's healthcare agent is a preview, Claude's certified definitions are a beta, and the impressive research results on both new frontier models are the labs' own reports.",
+      "This builds on earlier editions. On 5 November we wrote that AI had moved from free experiment to a line in the budget, and that buyers had started asking whether they got what they paid for. This week extends that from price to data handling: the invoice is visible, but where your data travels after the prompt mostly is not. The read-only design in Google's healthcare agent repeats what the banks did in our 19 October edition, and Australia's incident rules continue the 9 November theme that much of the real checking now comes from outside the labs.",
+      "The hype gap is in the word 'promise'. A contract clause, a model card and a benchmark table are all statements, and none of them is a control. What is new this week is that the failures are landing in ordinary business software and ordinary procurement, far from frontier research. For data teams the work is unglamorous: inventory the chain of suppliers behind each AI tool, and test the claims that matter to you."
+    ],
+    "takeaways": [
+      {
+        "label": "Map the supply chain",
+        "text": "For each AI tool in use, list which model and inference providers sit behind it and ask the vendor how zero retention is audited."
+      },
+      {
+        "label": "Budget past introductory prices",
+        "text": "Price AI workloads at the list rate that applies after any introductory period, and flag the dates when those periods end."
+      },
+      {
+        "label": "Certify before connecting",
+        "text": "Agree on and publish the owned metric definitions before any AI assistant gets a Snowflake connection."
+      }
+    ],
+    "title": "Terms and conditions"
+  },
+  "subtitle": "Anthropic ships Fable 5.2 cheaper and with zero-retention support while Google's Gemini 4 Carbon price is set to double, Notion finds an AI vendor kept data it promised to delete, Google gives healthcare agents read-only access to patient records, Australia plans an AI safety regulator, hiring shifts toward product and AI skills, and Claude Data plugs into Snowflake with certified definitions.",
+  "title": "Read the Fine Print"
+}
