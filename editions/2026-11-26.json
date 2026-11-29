@@ -1,0 +1,133 @@
+{
+  "colophon": "Every item links to the report it rests on. Figures are as reported by the cited source, and vendor claims are labelled as such. Compiled by Claude.",
+  "date": "2026-11-26",
+  "intro": "Last edition asked who checks the work when the checker is a machine. This week the question becomes who signs off. Anthropic now lets agents approve code changes against a policy a team writes itself. A new benchmark of office-style agent tasks finds the agents often reach the right answer and leave out the evidence for it. A security study shows what agents read before they act is itself a supply chain nobody governs. And the UK's financial regulator states the obvious thing most agent projects skip: the firm stays accountable, whoever or whatever did the work.",
+  "items": [
+    {
+      "caveat": "Two of the three parts are beta, and TechCrunch's report carries no independent evaluation or usage figures.",
+      "news": "On 23 November Anthropic launched Claude Ship in beta for Claude Team and Enterprise plans on GitHub. It bundles three parts: Code Review, already generally available, which flags problems in proposed changes; PR Steward, in beta, which fixes failing CI checks and merge conflicts and comments on what it changed and how to roll it back; and Claude Approvals, in beta, which applies an approval policy the team writes in plain language as a file in the repository. Teams choose review depth and which changes still go to a person.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/"
+        }
+      ],
+      "tag": "Enterprise agents",
+      "tagType": "enterprise",
+      "title": "Anthropic lets agents approve code changes against a policy you write",
+      "why": "Review capacity, not writing capacity, is the bottleneck once a team's code is largely machine-written, and that applies to SQL and pipeline changes as much as application code. Before letting anything approve merges, a data team needs the artefacts that make a policy meaningful: tests that would actually fail on a broken transformation, a clear list of objects where no automatic approval is allowed, and the DDL under source control so a bad change can be found and reverted. Anthropic's own advice is to start in observe-only mode on one repository with a monthly spend limit, which is also the right shape for a first trial on a warehouse repo."
+    },
+    {
+      "caveat": "The OpenClaw Foundation also maintains one of the harnesses it benchmarked, the full paper was not published at announcement, and run-to-run variance was large: GPT-6 Astra passed 75.1% of tasks at least once in three tries but only 48.8% on all three.",
+      "news": "ShellBench, published on 24 November by the OpenClaw Foundation with Parsewave, Hugging Face, Red Hat and UC Berkeley, tests models and the software harnesses around them on about 100 office-style tasks in messy workspaces of emails, spreadsheets, receipts and PDFs. The median workspace held 188 files and the median prompt was 43 words, across 53,100 graded runs. In one planning task agents picked the right option in 522 of 531 attempts but met every requirement in only 152, and in 331 runs the single miss was failing to cite the budget or timing files behind the choice. Across tasks, 51% of failures involved leaving out important details even though the agent had already collected the information in 87% of those cases.",
+      "sources": [
+        {
+          "label": "The Deep View",
+          "url": "https://www.thedeepview.com/articles/exclusive-openclaw-offers-an-agent-reality-check/"
+        },
+        {
+          "label": "The Neuron",
+          "url": "https://www.theneuron.ai/news/openclaw-shellbench-ai-agent-harnesses/"
+        }
+      ],
+      "tag": "Analytics lens",
+      "tagType": "analytics",
+      "title": "A new benchmark finds agents reach the answer and skip the evidence",
+      "why": "This is the failure mode that matters for analytics: the number is right and the lineage is missing, which is exactly what makes an answer unusable in a governed reporting process. It also puts numbers on the harness question, with GPT-6 Astra scoring 65.3% in one harness and 55.4% in another, while the spread between models inside a harness was far larger, a median 45.7 points. For a small team the practical move is to demand cited sources as part of the task definition rather than hoping for them, and to re-run the same prompt several times before trusting a result."
+    },
+    {
+      "caveat": "Vendor research, written up by its own authors as a contributed piece, and not independently replicated. The index scores favour products the vendor measures itself.",
+      "news": "Security vendor AIR Research Lab published its WebSec Benchmark on 23 November, writing it up on The Hacker News and summarised by the Cloud Security Alliance on 24 November. It ran 4,719 queries drawn from real coding-agent work, such as debugging errors and choosing packages, against eight search APIs, and checked more than 282,000 returned results. All eight returned known-malicious content at least once even though no query asked for anything malicious: 534 of roughly 37,700 searches surfaced it, with per-provider rates from 0.8% to 2.2%, and install and package queries were worst. AIR's illustration is that at a 1% rate an organisation running 5,000 agent searches a day would see known-malicious content about 50 times a day.",
+      "sources": [
+        {
+          "label": "The Hacker News",
+          "url": "https://thehackernews.com/expert-insights/2026/11/ai-coding-agents-are-getting-malicious.html"
+        },
+        {
+          "label": "Cloud Security Alliance",
+          "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-search-api-poisoning-coding-agents-2026112/"
+        }
+      ],
+      "tag": "Safety & security",
+      "tagType": "security",
+      "title": "Every search API tested handed coding agents known-malicious pages",
+      "why": "What an agent reads is an input to production, and almost nobody logs it. For a Snowflake and Power BI shop this lands on package installation and on copilot-style tools that fetch documentation: block download-and-execute commands without review, turn off auto-approval for installs from unverified sources, and screen packages against the registry and advisory databases through a proxy rather than through prompt instructions. The audit point is to log what agents read, not only what they run, because the source page is the evidence after an incident."
+    },
+    {
+      "news": "On 24 November the Financial Conduct Authority published its expectations for firms building or deploying agentic AI. It introduces no new rules and instead applies the existing principles-based framework: responsibility stays with the firm and its senior managers even when a third party supplies the system, and under the Senior Managers and Certification Regime a senior manager is accountable for AI models in their area whether built in-house or bought. Firms are told to show they understand how much autonomy a system has and what controls apply in real time and under stress, to work out how they verify that a customer's agent acts for that customer, and to weigh the liability of accepting instructions or payments from an agent. The FCA also says calling yourself a technology provider does not avoid authorisation if your agent performs regulated activities.",
+      "sources": [
+        {
+          "label": "Financial Conduct Authority",
+          "url": "https://www.fca.org.uk/firms/innovation/ai-approach/agentic-ai"
+        }
+      ],
+      "tag": "Policy & regulation",
+      "tagType": "policy",
+      "title": "The UK financial regulator says the firm stays accountable for its agents",
+      "why": "This is the clearest statement yet that accountability for agent output sits with a named person inside the deploying organisation, not with the model vendor, and regulators outside financial services tend to copy this framing. For an analytics function the useful translation is an owner per agent, written limits on what each one may touch, and evidence that someone reviewed those limits. The point about self-describing as a technology provider also applies internally: an internal platform team does not absorb the risk of what business units build on it."
+    },
+    {
+      "caveat": "Small, non-random sample of Anthropic's own customers, self-reported and qualitative, with interview content classified automatically. Anthropic states these limits and calls for quantitative follow-up.",
+      "news": "On 23 November Anthropic's economics team published a study based on 66 interviews at 58 US companies that are its own enterprise customers, mapping close to 300 AI applications. Only two companies had AI automation fully eliminate a position, and five described pushing out employees who would not adopt AI, while about two-thirds reported reduced hiring because of AI, a third of that from not backfilling attrition and most from forgoing hires they would otherwise have made. Nine companies cut contracted developers, customer service, legal or back-office work, much of it already offshored, with one finance company cutting well over 100 offshore data and developer contractors. Most value was described as higher output rather than lower cost, and of 140 software tools described, 80% automated manual work while 20% replaced existing software.",
+      "sources": [
+        {
+          "label": "Anthropic",
+          "url": "https://www.anthropic.com/research/working-with-ai"
+        }
+      ],
+      "tag": "Market & economics",
+      "tagType": "economics",
+      "title": "Anthropic's interviews with 58 companies find hiring freezes, not layoffs",
+      "why": "The contractor finding is the one to watch if your data engineering capacity is bought rather than hired, because that is where the reductions showed up first. The output framing matters too: if AI mostly raises throughput, the constraint on a three-person analytics team moves from building to deciding what is worth building and reviewing what comes out. And the 80/20 split on tools suggests the opportunity is still mostly in manual work nobody has automated, not in replacing existing platforms."
+    },
+    {
+      "caveat": "TechCrunch reports no usage figures for Muse commerce and does not describe the final payment step.",
+      "news": "On 24 November TechCrunch reported that Walmart has partnered with Meta so customers can shop its Black Friday deals through Muse, Meta's AI agent, with Instacart also joining. Shoppers sign in to their Walmart account from the Muse app, then ask the agent to find products or deals; Walmart returns matching products and helps build a cart. Users can set spending limits, require approval before purchases and review orders the agent placed. Amazon has taken the opposite position and blocks third-party AI agents from buying on a customer's behalf.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/24/walmart-teams-up-with-meta-to-bring-black-friday-deals-to-ai-agent-muse/"
+        }
+      ],
+      "tag": "Agentic commerce",
+      "tagType": "enterprise",
+      "title": "Walmart opens its Black Friday deals to Meta's shopping agent",
+      "why": "Two large retailers are now making opposite bets on whether to let someone else's agent transact with them, and that choice decides who holds the customer relationship and the data about it. For a business selling through distributors, the same question is arriving one step back in the chain: if a customer's agent asks for product data, price and availability, whoever can answer in a machine-readable way gets the order. That is a data-quality and master-data question long before it is an AI one."
+    }
+  ],
+  "number": 14,
+  "questions": [
+    {
+      "label": "Sign-off",
+      "text": "If an agent approved a change to a production pipeline tonight and it broke a report, whose name is on that decision in our organisation, and could we show the policy it followed?"
+    },
+    {
+      "label": "Capacity",
+      "text": "If AI mainly raises output rather than cutting cost, what would we do with a doubling of delivery capacity, given that our constraint is deciding and reviewing rather than building?"
+    }
+  ],
+  "reflection": {
+    "paragraphs": [
+      "Four of this week's items are about the same gap. An agent can now produce work that looks finished, and the organisation around it has not yet decided who stands behind that work. Claude Ship makes the question explicit by asking a team to write its approval policy down. The FCA answers it from the other side by naming a senior manager as accountable regardless of who supplied the system. ShellBench shows what falls through the gap in practice, with agents reaching the right conclusion and omitting the files that justify it.",
+      "This continues a line running through the last few editions. On 16 November the theme was that owning the agent means operating it. On 23 November it was that a machine-checked result is not the same as an understood one. The step this week is that both of those are now governance work rather than engineering work: writing the policy, naming the owner, keeping the evidence. None of that is hard, and all of it is the part that gets skipped when a pilot turns into production.",
+      "The hype gap worth naming is the quiet one in Anthropic's own study. The headline anyone will repeat is that AI is not causing layoffs. What the interviews actually describe is roles that were never opened and contractors who were not renewed, concentrated in exactly the offshored data and development work many analytics teams depend on. That is a real change in how teams get built, and it will not appear in any layoff statistic."
+    ],
+    "takeaways": [
+      {
+        "label": "Write the approval policy",
+        "text": "Before any agent touches a shared repository or warehouse, write down in plain language which changes it may approve, which objects are off limits, and who owns the policy."
+      },
+      {
+        "label": "Log what agents read",
+        "text": "Extend logging from what agents execute to what they fetch, and route package installs through a proxy that checks the registry rather than trusting a search result."
+      },
+      {
+        "label": "Require cited evidence",
+        "text": "Make source citation part of every analytical task you hand an agent, and re-run the same prompt a few times before acting on the result."
+      }
+    ],
+    "title": "Delegation is a paperwork problem"
+  },
+  "subtitle": "Claude agents approving pull requests by policy, a benchmark showing agents get the answer but skip the evidence, search APIs feeding coding agents poisoned pages, the UK financial regulator's line on agentic AI, Anthropic's interviews with 58 companies on AI and hiring, and Walmart opening Black Friday to Meta's shopping agent.",
+  "title": "Who Signs Off"
+}

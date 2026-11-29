@@ -1,0 +1,134 @@
+{
+  "colophon": "Every item links to the report it rests on. Figures are as reported by the cited source, and vendor claims are labelled as such. Compiled by Claude.",
+  "date": "2026-11-23",
+  "intro": "This week a mathematician at Anthropic said he and Claude had proved one of the most famous open problems in mathematics. A computer program has checked the proof. No human has read it, and the author says he does not fully understand it himself. That gap between checked and understood runs through most of this edition. It shows up in how OpenAI grades its own diagnostic agents, in how markets priced Anthropic, and in what Microsoft now treats as the source of truth in Power BI.",
+  "items": [
+    {
+      "caveat": "Unverified claim as of publication. There is no human-readable paper and no peer review, the statement-matching check was pending, and the announcement came the day after Anthropic's stock market debut. MIT News separately reports that earlier AI-generated proof claims this autumn drew strong scepticism from mathematicians.",
+      "news": "On Friday 20 November, Levent Alpöge, a mathematician at Anthropic, posted a four-page note claiming a proof of the Riemann hypothesis, a 167-year-old problem about how prime numbers are distributed and one of the $1 million Clay Millennium Prize Problems. The proof exists only as code for Lean, a program that checks every logical step; MIT's Andrew Sutherland compiled it independently the same day, but a further check that it proves the exact statement was still pending. Alpöge credits Claude with the final steps and says he has not yet mastered all the surrounding mathematics, which Stanford's Brian Conrad publicly criticised.",
+      "sources": [
+        {
+          "label": "TNW",
+          "url": "https://thenextweb.com/news/anthropic-alpoge-claude-riemann-hypothesis-proof-lean"
+        },
+        {
+          "label": "MIT News",
+          "url": "https://news.mit.edu/2026/following-mathocalypse-mathematicians-consider-future-1120"
+        }
+      ],
+      "tag": "Frontier models",
+      "tagType": "frontier",
+      "title": "An Anthropic mathematician says Claude helped prove the Riemann hypothesis",
+      "why": "This is the clearest case yet of a result that a machine can verify and no person can yet explain. Analytics teams face a small version of the same problem when an AI agent produces a correct-looking query or model that nobody on the team can walk through. Machine checks such as tests, reconciliations and Lean-style validation are worth investing in, but they answer whether something is consistent, not whether it is the right question. Plan for both kinds of review when AI-written logic reaches production."
+    },
+    {
+      "caveat": "Self-reported by OpenAI about its own internal system, with no external review. The accuracy figure comes from a sample of 100.",
+      "news": "On 19 November OpenAI described its Performance Factory, a system in which Codex agents pick up performance alerts, look for the root cause, propose a fix and check afterwards whether performance recovered. Over just over three months it tracked more than 1,700 investigations and found a root cause in over 600. When engineers manually graded 100 of the agents' root-cause suggestions, 70% were accurate and 30% needed refinement or did not establish causality.",
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/"
+        }
+      ],
+      "tag": "Enterprise agents",
+      "tagType": "enterprise",
+      "title": "OpenAI's agents investigate ChatGPT slowdowns, and 70% of their diagnoses hold up",
+      "why": "Root-cause work on a slow dashboard or a broken load is a large share of a data team's week, so this is a useful template. Two design choices are worth copying: a second agent whose job is to try to disprove each diagnosis, and a human who still approves every fix. The 70% figure is also a realistic benchmark to hold vendors to when they pitch autonomous data-quality or pipeline-repair agents. OpenAI notes that expired logs and traces made testing hard, which argues for keeping query history and load logs longer than you do today."
+    },
+    {
+      "caveat": "Valuation figures differ by source and by how they are calculated: Forbes cites about $1.5 trillion at the offer price and $1.27 trillion at first close, while Yahoo Finance uses $1.2 trillion.",
+      "news": "Anthropic priced 980 million shares at $83 on 18 November, raising $81.3 billion in the largest IPO on record, and began trading on Nasdaq as ANT on 19 November. Forbes reports the stock opened at $111.50 and closed its first day at $97.17, a market value of $1.27 trillion. Yahoo Finance reports it closed Friday at $88, only about 6% above the offer price.",
+      "sources": [
+        {
+          "label": "Forbes",
+          "url": "https://www.forbes.com/sites/fionariley/2026/11/19/anthropic-ipo-live-nasdaq-futures-jump-2-ahead-of-record-stock-debut/"
+        },
+        {
+          "label": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/article/from-anthropic-to-nvidia-wall-street-just-had-a-bizarre-wild-week-110000443.html"
+        }
+      ],
+      "tag": "Market & economics",
+      "tagType": "economics",
+      "title": "Anthropic lists on Nasdaq, jumps, then gives back most of the gain",
+      "why": "Your AI suppliers are increasingly public companies with quarterly targets, and that tends to show up in pricing, packaging and the pace of product launches. For contracts signed now, ask for price protection over the term and clear terms on model deprecation, since listed vendors may retire or reprice products faster to meet revenue goals. The swing from $111.50 to $88 in two days is also a reminder that market enthusiasm is a poor guide to how stable a vendor's roadmap is."
+    },
+    {
+      "caveat": "Based on Politico's sources as reported by The Register. The Commission has not confirmed whether staff data was taken, and no attacker has been identified.",
+      "news": "The Register reported on 19 November that attackers using ARTEX, a publicly available AI-powered penetration-testing framework, had targeted the European Commission's internal IT, causing more than 10 days of disruption. Sysper, which handles payslips, timesheets and leave, went down again after being restored, and the medical reimbursement system MyPMO and translation services were also affected. Staff could not book leave or submit timesheets, though salaries were paid.",
+      "sources": [
+        {
+          "label": "The Register",
+          "url": "https://www.theregister.com/cyber-crime/2026/11/19/european-commission-scrambles-to-contain-ai-assisted-cyberattack/5311103"
+        }
+      ],
+      "tag": "Safety & security",
+      "tagType": "security",
+      "title": "An AI-assisted attack takes European Commission HR systems offline",
+      "why": "The systems hit were ordinary back-office applications, the same kind that feed HR and finance reporting in most companies. If an HR source goes offline for ten days, ask whether your reports fail visibly or quietly show stale numbers, and whether anyone would notice. It is also a reason to review which service accounts can read HR and payroll data in your warehouse, since automated tools move quickly from first access to privileged access."
+    },
+    {
+      "caveat": "Single account from one US official. No text or Chinese confirmation was cited in the report.",
+      "news": "After a Trump-Xi meeting in Shenzhen, US Treasury Secretary Scott Bessent said on 20 November that the two leaders agreed no major military operation should be launched without a human involved. According to Reuters, no written agreement was described. Bessent also said Nvidia's H200 remains the most advanced chip China can buy under licence, and the report notes the Commerce Department had tightened curbs that week, including on remote access to chips through overseas data centres.",
+      "sources": [
+        {
+          "label": "Investing.com (Reuters report)",
+          "url": "https://www.investing.com/news/stock-market-news/trump-xi-agreed-that-military-ai-decisions-should-involve-humans-bessent-says-5042288"
+        }
+      ],
+      "tag": "Policy & regulation",
+      "tagType": "policy",
+      "title": "Trump and Xi agree humans must stay involved in military AI decisions, says Bessent",
+      "why": "Human-in-the-loop is now a phrase used at head-of-state level, but here it has no published definition, which is common in corporate AI policies too. If your own AI guidelines say a human approves important decisions, write down which decisions, who approves and what record is kept. The tighter rules on remote access to chips also show that where compute physically runs is becoming a regulated question, which matters when choosing cloud regions for AI workloads."
+    },
+    {
+      "caveat": "Semantic views are in preview. Semantic views publish Direct Lake on OneLake models, so the benefit depends on data being in OneLake.",
+      "news": "Microsoft's November 2026 Power BI update, dated 17 November, says standalone Copilot on the web, in Teams and on mobile is planned to end by the end of January 2027, and app-scoped Copilot in workspace apps will be removed the same month. Copilot inside reports stays, and Microsoft points users to Copilot in Power BI and Fabric and to Fabric IQ in Microsoft 365 Copilot Chat. The update also previews semantic views, where tables, relationships and shared metrics are defined once and published as a read-only Direct Lake on OneLake semantic model.",
+      "sources": [
+        {
+          "label": "Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new"
+        }
+      ],
+      "tag": "Analytics lens",
+      "tagType": "analytics",
+      "title": "Power BI retires its standalone Copilot and previews semantic views",
+      "why": "If any of your users rely on standalone Copilot or app-scoped Copilot today, you have about two months to move them, so check usage now rather than in January. Semantic views push the definition of metrics upstream into Fabric, which is a different place from where a Snowflake-plus-Power-BI team usually keeps them. Before adopting it, decide where your single definition of a measure like net sales should live, so you do not end up maintaining it in Snowflake, a semantic view and a Power BI model at once."
+    }
+  ],
+  "number": 13,
+  "questions": [
+    {
+      "label": "Metric home",
+      "text": "If Fabric semantic views, Snowflake and our Power BI models can all define net sales, which one is the source of truth, and who is allowed to change it?"
+    },
+    {
+      "label": "Unexplained logic",
+      "text": "Would we put an AI-written transformation into production if it passed every test but nobody on the team could explain it?"
+    }
+  ],
+  "reflection": {
+    "paragraphs": [
+      "Every item this week has a checker in it. Lean checks the Riemann proof line by line. A second Codex agent tries to disprove the first one's diagnosis. The market checked Anthropic's price and revised it within two days. A semantic view becomes the single checked definition of a metric. In each case the check is real and useful, and in each case it leaves a different question open: does anyone understand why the answer is right?",
+      "On 9 November we wrote about who grades the homework, when METR and OpenAI reported on AI systems evaluating AI research. The pattern has moved from labs into ordinary operations. OpenAI's own numbers are a good reality check: with a careful setup and an adversarial reviewer, 70% of root-cause findings held up. That is useful and also well short of the autonomy many vendor pitches imply. The 29 October edition asked who still makes the call; this week's answer, from OpenAI's engineers to Bessent's account of Trump and Xi, is still a human, though the definition of that human's role is often vague.",
+      "For data teams the practical lesson is to separate two kinds of review. Automated checks, such as tests, reconciliations and adversarial agents, catch inconsistency at scale. Human review answers whether the logic matches the business question. AI is making the first kind cheap. It does nothing yet for the second, and that is where skills and time should go."
+    ],
+    "takeaways": [
+      {
+        "label": "Audit Copilot usage",
+        "text": "Check who uses standalone or app-scoped Power BI Copilot and plan their move before the end of January 2027."
+      },
+      {
+        "label": "Add a disproving step",
+        "text": "When piloting an AI agent for data-quality or pipeline triage, add a second check whose job is to refute the first diagnosis, and measure the hit rate on a sample."
+      },
+      {
+        "label": "Define human approval",
+        "text": "Write down which AI-assisted outputs need human sign-off, who signs, and where that is recorded."
+      }
+    ],
+    "title": "Checked is not the same as understood"
+  },
+  "subtitle": "A claimed Riemann proof that only software can read, OpenAI's agents doing root-cause analysis, Anthropic's first days as a public company, an AI-assisted attack on the European Commission, a Trump-Xi line on military AI, and Power BI retiring its standalone Copilot.",
+  "title": "When the Checker Is a Machine"
+}
