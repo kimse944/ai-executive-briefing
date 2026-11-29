@@ -1,0 +1,35 @@
+name: validate
+
+# Runs on every pull request to main. The branch ruleset requires this check to
+# pass before a pull request can be merged, so auto-merge only publishes
+# editions that pass format and content-safety checks.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate editions
+        run: python3 -I scripts/add_edition.py --check
+      - name: Only edition files may change in edition pull requests
+        if: startsWith(github.head_ref, 'edition/')
+        run: |
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          changed=$(git diff --name-only FETCH_HEAD HEAD)
+          echo "$changed"
+          if echo "$changed" | grep -v '^editions/'; then
+            echo "::error::Edition pull requests may only change files under editions/"
+            exit 1
+          fi
