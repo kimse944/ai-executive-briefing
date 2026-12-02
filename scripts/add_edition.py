@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EDITIONS = ROOT / "editions"
 MANIFEST = EDITIONS / "index.json"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-TAG_TYPES = {"frontier", "enterprise", "security", "policy", "economics", "analytics"}
+TAG_TYPES = {"frontier", "practice", "enterprise", "security", "policy", "economics", "analytics"}
 REQUIRED = ["date", "number", "title", "subtitle", "intro", "items", "reflection", "questions", "colophon"]
 GENERIC_PATHS = {"", "/", "/news", "/news/", "/blog", "/blog/", "/newsroom", "/newsroom/"}
 
@@ -59,6 +59,11 @@ def iter_text(ed):
             yield f"item {i} {key}", it.get(key) or ""
         for s in it.get("sources") or []:
             yield f"item {i} source label", s.get("label") or ""
+        c = it.get("chart") if isinstance(it.get("chart"), dict) else {}
+        for key in ("title", "unit", "note"):
+            yield f"item {i} chart {key}", c.get(key) or ""
+        for b in c.get("bars") or []:
+            yield f"item {i} chart bar", (b.get("label") or "") if isinstance(b, dict) else b
     refl = ed.get("reflection") or {}
     yield "reflection title", refl.get("title") or ""
     for j, p in enumerate(refl.get("paragraphs") or [], 1):
@@ -67,6 +72,19 @@ def iter_text(ed):
         yield "takeaway", f"{t.get('label') or ''} {t.get('text') or ''}"
     for q in ed.get("questions") or []:
         yield "question", f"{q.get('label') or ''} {q.get('text') or ''}"
+    # Optional fields added in format v2 (Dec 2026); older editions simply lack them.
+    for t in ed.get("tldr") or []:
+        yield "tldr", t
+    stat = ed.get("stat") if isinstance(ed.get("stat"), dict) else {}
+    yield "stat value", stat.get("value") or ""
+    yield "stat text", stat.get("text") or ""
+    term = ed.get("term") if isinstance(ed.get("term"), dict) else {}
+    yield "term word", term.get("word") or ""
+    yield "term text", term.get("text") or ""
+    tt = ed.get("tryThis") if isinstance(ed.get("tryThis"), dict) else {}
+    yield "tryThis title", tt.get("title") or ""
+    for step in tt.get("steps") or []:
+        yield "tryThis step", step
 
 
 def check_text(ed, name, errors):
@@ -146,8 +164,46 @@ def validate(path):
             if not s.get("label"):
                 errors.append(f"{where}: source without label")
             check_url(s.get("url", ""), where, errors)
+    check_v2(ed, path.name, errors)
     check_text(ed, path.name, errors)
     return ed, errors
+
+
+def check_v2(ed, name, errors):
+    """Shape checks for the optional format-v2 fields."""
+    def is_obj(key):
+        v = ed.get(key)
+        if v is not None and not isinstance(v, dict):
+            errors.append(f"{name}: {key} must be an object")
+            return False
+        return v is not None
+    if "tldr" in ed:
+        t = ed["tldr"]
+        if not isinstance(t, list) or not (2 <= len(t) <= 4):
+            errors.append(f"{name}: tldr must be a list of 2-4 lines")
+    if is_obj("stat"):
+        if not ed["stat"].get("value") or not ed["stat"].get("text"):
+            errors.append(f"{name}: stat needs value and text")
+        elif len(str(ed["stat"]["value"])) > 12:
+            errors.append(f"{name}: stat value must be 12 characters or fewer")
+    if is_obj("term") and (not ed["term"].get("word") or not ed["term"].get("text")):
+        errors.append(f"{name}: term needs word and text")
+    if is_obj("tryThis"):
+        steps = ed["tryThis"].get("steps")
+        if not ed["tryThis"].get("title") or not isinstance(steps, list) or not (2 <= len(steps) <= 4):
+            errors.append(f"{name}: tryThis needs a title and 2-4 steps")
+    for i, it in enumerate(ed.get("items") or [], 1):
+        c = it.get("chart")
+        if c is None:
+            continue
+        bars = c.get("bars") if isinstance(c, dict) else None
+        if not isinstance(bars, list) or not (2 <= len(bars) <= 6):
+            errors.append(f"{name} item {i}: chart needs 2-6 bars")
+            continue
+        for b in bars:
+            v = b.get("value") if isinstance(b, dict) else None
+            if not isinstance(b, dict) or not b.get("label") or isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0:
+                errors.append(f"{name} item {i}: each chart bar needs a label and a number of 0 or more")
 
 
 def main(argv):
