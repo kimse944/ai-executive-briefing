@@ -16,6 +16,7 @@
   --t-policy: #5a3d99;     --t-policy-bg: #eee8f8;
   --t-analytics: #0d6b5f;  --t-analytics-bg: #e2f0ec;
   --t-economics: #4b5563;  --t-economics-bg: #eceef1;
+  --t-practice: #9a3d6b;   --t-practice-bg: #f8e6ef;
 
   --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --f-body: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -32,6 +33,7 @@
     --t-policy: #c4adf0; --t-policy-bg: #2a2238;
     --t-analytics: #5fc4b3; --t-analytics-bg: #1b302b;
     --t-economics: #b8c0cc; --t-economics-bg: #252a31;
+    --t-practice: #f0a3c8; --t-practice-bg: #351f2a;
     color-scheme: dark;
   }
 }
@@ -88,6 +90,9 @@ h1 { font-family: var(--f-display); font-stretch: 78%; font-weight: 800; font-si
 .tag.policy { color: var(--t-policy); background: var(--t-policy-bg); }
 .tag.analytics { color: var(--t-analytics); background: var(--t-analytics-bg); }
 .tag.economics { color: var(--t-economics); background: var(--t-economics-bg); }
+.tag.practice { color: var(--t-practice); background: var(--t-practice-bg); }
+.tag { display: inline-flex; align-items: center; gap: 6px; }
+.tag .ico { flex: none; }
 .item p { margin: 0; }
 .lbl { font-family: var(--f-display); font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; margin-right: 6px; }
 .caveat { font-size: 0.92rem; color: var(--note); background: var(--note-bg); padding: 8px 12px; border-radius: 4px; }
@@ -110,6 +115,32 @@ h1 { font-family: var(--f-display); font-stretch: 78%; font-weight: 800; font-si
 .q b { font-family: var(--f-mono); font-size: 0.8rem; color: var(--accent); padding-top: 3px; }
 .q p { margin: 0; }
 
+/* At a glance */
+.glance { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 20px; border: 1px solid var(--rule); border-radius: 6px; padding: 18px 20px; }
+.glance ul { margin: 8px 0 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 6px; }
+.stat { display: flex; flex-direction: column; gap: 4px; border-left: 1px solid var(--rule); padding-left: 20px; }
+.stat-value { font-family: var(--f-display); font-stretch: 78%; font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--accent); }
+.stat-text { font-family: var(--f-display); font-size: 0.85rem; line-height: 1.35; color: var(--ink-soft); }
+
+/* Charts */
+.chart { margin: 4px 0; padding: 12px 14px; background: var(--paper); border-radius: 4px; }
+.chart figcaption { font-family: var(--f-display); font-weight: 700; font-size: 0.82rem; margin-bottom: 8px; }
+.chart svg { width: 100%; max-width: 520px; height: auto; display: block; }
+.c-lbl, .c-val { font-family: var(--f-display); font-size: 13px; fill: var(--ink); }
+.c-val { font-weight: 700; }
+.c-track { fill: var(--rule); opacity: .5; }
+.c-bar { fill: var(--ink-soft); }
+.c-bar.hi { fill: var(--accent); }
+.c-note { font-family: var(--f-display); font-size: 0.78rem; color: var(--ink-soft); margin: 6px 0 0; }
+
+/* Try this + term */
+.pair { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+.card { border: 1px solid var(--rule); border-radius: 6px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+.card h3 { font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; line-height: 1.25; margin: 0; }
+.card p { margin: 0; }
+.card ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 6px; }
+.card.try { border-color: var(--accent); }
+
 .colophon { font-family: var(--f-display); font-size: 0.8rem; color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 16px; margin: 0; }
 
 .empty { max-width: 52ch; margin: 40px auto; display: flex; flex-direction: column; gap: 10px; }
@@ -125,6 +156,8 @@ h1 { font-family: var(--f-display); font-stretch: 78%; font-weight: 800; font-si
   .picker select { font: 600 0.95rem var(--f-display); padding: 10px 12px; border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); color: var(--ink); width: 100%; }
   .item { grid-template-columns: minmax(0, 1fr); }
   .item-no { font-size: 1.3rem; margin-bottom: 6px; }
+  .glance, .pair { grid-template-columns: minmax(0, 1fr); }
+  .stat { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .sheet > article { animation: rise .25s ease-out; }
