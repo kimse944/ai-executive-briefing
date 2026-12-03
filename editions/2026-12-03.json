@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-03",
+  "number": 16,
+  "title": "AI Writes the First Draft",
+  "subtitle": "An AI draft that made radiology reports more reliable, Amazon's first open model, TUI's developer numbers, a faster engine for cloud data queries, and a UK test where AI broke into a hardened network.",
+  "intro": "This week brought several cases where AI does the first pass and a person checks it, with numbers attached. It also brought a clear reminder that the same skill can be pointed at your network.",
+  "tldr": [
+    "In a study of more than 20,000 scans run by Aidoc, radiologists who started from an AI draft had 45% fewer clinically important errors on CT.",
+    "Amazon released Ergo, a large AI model companies can download and run on their own servers, priced at $1 per million input tokens and $3 per million output tokens on Bedrock.",
+    "UK government testers saw an OpenAI model break into a hardened practice network in all 12 attempts, and the UK cyber agency says defenders must patch in hours, not days."
+  ],
+  "stat": {
+    "value": "45%",
+    "text": "Fewer clinically important discrepancies on CT reports when radiologists started from an AI draft, in a study of more than 20,000 cases published by Aidoc."
+  },
+  "items": [
+    {
+      "tag": "AI in practice",
+      "tagType": "practice",
+      "title": "Radiologists who start from an AI draft make fewer serious misses",
+      "news": "On 30 November, Aidoc published a blinded review of more than 20,000 CT and chest X-ray reports, some written by radiologists starting from a draft produced by its First Read tool. Independent radiologists, who did not know which reports used AI, found clinically important discrepancies in 2.4% of CT reports with the draft against 4.4% without, a 45% relative drop. For chest X-rays the drop was 31%.",
+      "why": "This is the human-plus-AI pattern most companies are aiming for: the machine prepares, an expert decides and signs. It also shows the right way to judge such a tool, by measuring the quality of the final output rather than how fast the draft appears.",
+      "caveat": "The study was run and published by the vendor, it is not a peer-reviewed journal paper, and First Read is still an investigational product in the US.",
+      "chart": {
+        "title": "Reports with clinically important discrepancies",
+        "unit": "%",
+        "bars": [
+          {
+            "label": "CT, with AI draft",
+            "value": 2.4
+          },
+          {
+            "label": "CT, without",
+            "value": 4.4
+          },
+          {
+            "label": "Chest X-ray, with AI draft",
+            "value": 3.3
+          },
+          {
+            "label": "Chest X-ray, without",
+            "value": 4.8
+          }
+        ],
+        "note": "Share of reports flagged by blinded reviewers, with and without the First Read draft. Source: Aidoc."
+      },
+      "sources": [
+        {
+          "label": "Aidoc",
+          "url": "https://www.aidoc.com/learn/blog/new-clinical-evidence-for-aidocs-first-read-pr-peer-reviewed-cases/"
+        },
+        {
+          "label": "MedCity News",
+          "url": "https://medcitynews.com/2026/12/new-study-finds-human-radiologists-using-ai-are-more-accurate-than-those-not-using-ai-tools/"
+        }
+      ]
+    },
+    {
+      "tag": "Latest developments",
+      "tagType": "frontier",
+      "title": "Amazon releases Ergo, an open model companies can run themselves",
+      "news": "On 1 December Amazon released Ergo, its first in-house open-weights model, meaning anyone can download the model itself and run it on their own servers. It has 1.1 trillion parameters (the internal settings learned in training), of which 55 billion are active for each piece of text it produces, and is built for coding and long agent tasks. On Amazon's Bedrock service it costs $1 per million input tokens and $3 per million output tokens.",
+      "why": "Open models give companies a way to keep sensitive data in-house and avoid lock-in to one vendor. Amazon says Ergo trails the newest closed models from OpenAI and Anthropic, so the choice becomes one of cost and control against top-end quality.",
+      "caveat": "Benchmark and speed figures are Amazon's own, and the faster turbo mode is only in limited preview.",
+      "sources": [
+        {
+          "label": "Hugging Face (Amazon model card)",
+          "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        },
+        {
+          "label": "GeekWire",
+          "url": "https://www.geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/"
+        }
+      ]
+    },
+    {
+      "tag": "AI at work",
+      "tagType": "enterprise",
+      "title": "TUI reports 30% productivity gains from AI coding tools",
+      "news": "Travel group TUI says about 1,800 of its developers now use Amazon's Kiro coding assistant, with gains of around 30%, and over 60% in teams that built their own agent setups. Onboarding a new developer fell from 45 days to as little as four in some cases. Around 1,400 non-technical staff began using Amazon's Quick assistant in under two months.",
+      "why": "The bigger gains came where teams shaped the tool to their own work rather than using it out of the box. A large European company outside the tech sector publishing figures also gives others something concrete to compare against.",
+      "caveat": "These are company figures published by Amazon as a customer story, with no method given for how productivity was measured.",
+      "sources": [
+        {
+          "label": "Amazon Press Center",
+          "url": "https://press.aboutamazon.com/aws/2026/11/tui-puts-agentic-ai-to-work-across-its-business-with-aws-quick-and-kiro"
+        }
+      ]
+    },
+    {
+      "tag": "Analytics lens",
+      "tagType": "analytics",
+      "title": "Amazon puts DuckDB at the heart of its cloud analytics",
+      "news": "On 1 December AWS put a version of its Athena query service running on DuckDB, a fast open-source analytics database, into preview in five regions. AWS says queries run up to 2x faster and cost up to 50% less on large datasets than the current Athena engine. The New Stack reports that AWS bought DuckLabs, the company behind DuckDB, in August and plans to bring the engine to EMR and Redshift through 2027.",
+      "why": "DuckDB has been popular with analysts because it runs quickly on a laptop. Having the same engine locally and in the cloud means a query built on a small sample can run unchanged on the full data, and AWS frames this partly as a way to cope with AI agents firing off many queries.",
+      "caveat": "This is a preview, and the speed and cost figures are AWS's own claims.",
+      "sources": [
+        {
+          "label": "AWS",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-athena-now-powered-by-duckdb/"
+        },
+        {
+          "label": "The New Stack",
+          "url": "https://thenewstack.io/aws-duckdb-athena-redshift-emr/"
+        }
+      ]
+    },
+    {
+      "tag": "Safety & risk",
+      "tagType": "security",
+      "title": "An AI model breaks into a hardened test network every time",
+      "news": "The UK AI Security Institute reported on 1 December that OpenAI's GPT-6.2 Astra broke into Zero Energy, its hardest simulated company network, in all 12 attempts. The fastest run took 5 hours 18 minutes at an estimated cost of $50. The UK National Cyber Security Centre responded the same day, saying it is possible, perhaps likely, that models like this could independently compromise a proportion of UK enterprise networks, and that fixes should be applied within hours rather than days.",
+      "why": "In a lab setting, a break-in like this now takes hours and costs tens of dollars. For any company, the basics the NCSC lists, such as fewer internet-facing systems, multi-factor login and tested backups, matter more than before.",
+      "caveat": "The test network had no active security team watching, and safeguards on the model were switched off for the test.",
+      "sources": [
+        {
+          "label": "UK AI Security Institute",
+          "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"
+        },
+        {
+          "label": "UK National Cyber Security Centre",
+          "url": "https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response"
+        }
+      ]
+    }
+  ],
+  "reflection": {
+    "title": "The draft and the signature",
+    "paragraphs": [
+      "Most of this week's useful news follows one pattern: AI produces a first version and a person reviews it. Radiologists made fewer serious misses when they started from an AI draft, and TUI's developers moved faster with AI help, most of all where they shaped the tools to their own work. The limits are just as visible. The radiology figures come from the vendor, TUI's numbers lack a stated method, and the UK tests show that the same ability to work through a long technical task can be used to break into a network. The draft is getting better, which puts more weight on the person who reviews and signs it."
+    ],
+    "takeaways": [
+      {
+        "label": "Measure the final output",
+        "text": "When you test an AI tool, compare the quality of the finished work with and without it, not just how quickly the first draft appears."
+      },
+      {
+        "label": "Ask for the method",
+        "text": "When a vendor quotes a productivity gain, ask who measured it, how, and against what baseline before you plan around it."
+      }
+    ]
+  },
+  "tryThis": {
+    "title": "Draft first, then review like a peer reviewer",
+    "steps": [
+      "Ask your AI assistant to draft a short summary of a public news article or a non-confidential topic you know well.",
+      "Write your own version of the same summary without looking at the draft.",
+      "Compare the two and mark every point where the AI draft is wrong, missing something, or better than yours.",
+      "Note whether starting from the draft would have saved time, and whether it would have made you miss anything."
+    ]
+  },
+  "term": {
+    "word": "Open-weights model",
+    "text": "An AI model whose trained internals are published so anyone can download and run it on their own computers. It is like buying a machine outright instead of renting time on someone else's, which gives you control but also the job of running it."
+  },
+  "questions": [
+    {
+      "label": "Reviewing",
+      "text": "If AI drafts more of the work in your team, how will you make sure the person who signs off still checks it properly?"
+    }
+  ],
+  "colophon": "Every item links to the report it rests on. Figures are as reported by the cited source, and vendor claims are labelled as such. Compiled by Claude."
+}
