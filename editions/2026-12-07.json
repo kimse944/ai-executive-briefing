@@ -1,0 +1,170 @@
+{
+  "colophon": "Every item links to the report it rests on. Figures are as reported by the cited source, and vendor claims are labelled as such. Compiled by Claude.",
+  "date": "2026-12-07",
+  "intro": "This week AI kept finding things: tumours on scans, patterns in sales data, and flaws in the maths that protects the internet. What people do with those findings is where most of the interesting choices sit.",
+  "items": [
+    {
+      "caveat": "The AI was applied afterwards to existing trial scans with only 13 cancers, the savings are simulated, and the researchers say more validation is needed before routine use.",
+      "news": "University of Cambridge researchers trained an AI tool called RADAR on 1,300 pairs of CT scans and ran it on scans from the Yorkshire Kidney Screening Trial, which had almost 4,000 participants. It flagged all 13 confirmed kidney cancers, plus a 2.3 cm mass the original trial had missed, but it missed 4 of 8 smaller lesions that needed follow-up, all 18 mm or less. A simulation estimated about 44% lower screening costs if the AI sorts scans before radiologists see them, according to the study in Nature Health.",
+      "sources": [
+        {
+          "label": "EurekAlert! (University of Cambridge release)",
+          "url": "https://www.eurekalert.org/news-releases/1153831"
+        },
+        {
+          "label": "News-Medical",
+          "url": "https://news-medical.net/news/20261202/AI-tool-detects-all-confirmed-kidney-cancers-in-real-world-UK-cancer-screening-trial.aspx"
+        }
+      ],
+      "tag": "AI in practice",
+      "tagType": "practice",
+      "title": "An AI tool flags every confirmed kidney cancer in a UK screening trial",
+      "why": "This is the triage pattern many industries are testing: the AI looks at everything and people look closely at what it flags. The same idea applies to inspection photos, quality data or invoices, where the hard part is deciding what the machine may safely skip."
+    },
+    {
+      "caveat": "It is a base model with no chat ability or safety tuning yet, about 80% of its training data is English, maths and code, and the benchmark claims are the consortium's own.",
+      "news": "The EU co-funded OpenEuroLLM consortium released Prelude 9B on 3 December, its first model. It has about 9 billion parameters, was trained on up to 10 trillion tokens on the Leonardo supercomputer, and covers 35 languages including Swedish, Finnish, Danish, Norwegian, Icelandic and Estonian. The weights, training code, intermediate checkpoints, logs and evaluations are published under the Apache 2.0 licence.",
+      "sources": [
+        {
+          "label": "Hugging Face (OpenEuroLLM model card)",
+          "url": "https://huggingface.co/openeurollm/prelude"
+        },
+        {
+          "label": "Let's Data Science",
+          "url": "https://letsdatascience.com/news/openeurollm-releases-fully-open-prelude-9b-base-model-85366133"
+        }
+      ],
+      "tag": "Latest developments",
+      "tagType": "frontier",
+      "title": "Europe's OpenEuroLLM releases Prelude 9B, an open model covering 35 languages",
+      "why": "Fully open models let companies and researchers see what went into a model and run it on their own hardware. A model built with Nordic languages in mind is a building block, and a sign that Europe is trying to own more of the stack."
+    },
+    {
+      "caveat": "The accuracy figures are Amazon's own, the text feature needs a separate language model, and fine-tuning on your own data is not yet available.",
+      "chart": {
+        "bars": [
+          {
+            "label": "Chronos-3 Large",
+            "value": 53.5
+          },
+          {
+            "label": "Chronos-3 Base",
+            "value": 53.1
+          },
+          {
+            "label": "Chronos-3 Tiny",
+            "value": 49.9
+          },
+          {
+            "label": "Chronos-2",
+            "value": 47.3
+          }
+        ],
+        "note": "Probabilistic forecast skill relative to a simple seasonal baseline, as reported on Amazon's Chronos-3 model card.",
+        "title": "Forecast skill on fev-bench (higher is better)",
+        "unit": ""
+      },
+      "news": "On 4 December Amazon released Chronos-3, a family of five free forecasting models from 25 million to 1.5 billion parameters, under the Apache 2.0 licence. A user can add a short text such as a holiday or a store opening, and a language model turns it into signals the forecaster understands. Amazon says this cut forecast error by about 30% on average on a text benchmark it built itself.",
+      "sources": [
+        {
+          "label": "Amazon Science",
+          "url": "https://amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"
+        },
+        {
+          "label": "Hugging Face (Amazon model card)",
+          "url": "https://huggingface.co/amazon/chronos-3"
+        }
+      ],
+      "tag": "Analytics lens",
+      "tagType": "analytics",
+      "title": "Amazon's Chronos-3 lets you steer a forecast by describing an event",
+      "why": "Forecasters in sales and operations already adjust numbers by hand for known events like a large project or a price change. This points to a future where that judgement is written down in plain words and applied consistently, rather than kept in someone's head."
+    },
+    {
+      "caveat": "Nobody has said which standards the undisclosed finding affects or how badly, and CyberScoop notes a separate Anthropic paper reporting theoretical weaknesses in two post-quantum algorithms, including NIST's ML-KEM, so outside experts cannot yet judge the risk.",
+      "news": "In a joint statement on 5 December, Anthropic and OpenAI said researchers at each company separately found weaknesses in some of the cryptography that protects the internet while testing unreleased models. The companies say the findings are no immediate threat, do not affect the newer post-quantum standards from the US standards body NIST, and were reported to the US government. Both are moving their own switch to those standards forward to the first half of 2027, after nine large tech firms, including both companies, urged a faster move to post-quantum standards on 2 December.",
+      "sources": [
+        {
+          "label": "Anthropic",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        },
+        {
+          "label": "CyberScoop",
+          "url": "https://cyberscoop.com/anthropic-openai-cryptography-weaknesses-post-quantum-migration/"
+        },
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+        }
+      ],
+      "tag": "Safety & risk",
+      "tagType": "security",
+      "title": "Anthropic and OpenAI say their models found weaknesses in internet encryption",
+      "why": "Encryption sits under everything from email to banking and plant control systems, so upgrades take years and depend on many suppliers. This is also a sign of how capable these models have become at hard technical work, in both helpful and risky directions."
+    },
+    {
+      "news": "A California law taking effect on 1 January 2027 covers businesses with more than $500 million in gross annual revenue nationwide that offer a customer service chatbot to people in the state. If a customer asks for a person, the business must make a good-faith effort to connect them within 15 minutes or book a specific time within one business day. Chatbots may not pose as humans, and penalties run up to $5,000 for a first breach and $10,000 after that.",
+      "sources": [
+        {
+          "label": "Hogan Lovells",
+          "url": "https://hlc.com/en/publications/california-enacts-new-human-requirements-for-ai-customer-service"
+        },
+        {
+          "label": "Quarles & Brady",
+          "url": "https://www.quarles.com/newsroom/publications/please-hold-for-no-longer-than-fifteen-minutes-new-customer-service-requirements-for-ai-chatbots"
+        }
+      ],
+      "tag": "Policy & rules",
+      "tagType": "policy",
+      "title": "California gives customers a right to reach a human instead of a chatbot",
+      "why": "Many companies plan to move first-line customer service to AI. This law treats reaching a person as a customer right, which is a useful test to apply to any chatbot plan, wherever you sell."
+    }
+  ],
+  "number": 17,
+  "questions": [
+    {
+      "label": "Human contact",
+      "text": "Which customer or colleague requests in your area should always reach a person quickly, even if AI could answer them?"
+    }
+  ],
+  "reflection": {
+    "paragraphs": [
+      "Every item this week is about AI noticing something: a tumour, the effect of a holiday on demand, a flaw in old maths. The tools are getting good at the search, and some of them are now free to download and run yourself. The limits sit in the same stories. RADAR missed small lesions, Chronos-3's best numbers come from Amazon's own test, and the encryption findings cannot be checked by outsiders. California's new law adds the customer's view: people still want a person when it matters. As in our 3 December edition, AI is strongest as a first pass, with a person deciding what to act on."
+    ],
+    "takeaways": [
+      {
+        "label": "Ask what it misses",
+        "text": "When someone shows you an AI result, ask what kinds of cases it got wrong, not just its headline accuracy."
+      },
+      {
+        "label": "Write down your adjustments",
+        "text": "Next time you adjust a forecast or plan by hand for a known event, note the reason in one sentence so a person or a tool can reuse it."
+      }
+    ],
+    "title": "Finding is cheap, deciding is not"
+  },
+  "stat": {
+    "text": "Confirmed kidney cancers flagged by the RADAR AI tool in scans from the Yorkshire Kidney Screening Trial, according to the University of Cambridge.",
+    "value": "13 of 13"
+  },
+  "subtitle": "An AI that spotted every kidney cancer in a screening trial, an open European model, forecasts you can steer with plain text, AI-found weaknesses in internet encryption, and California's right to a human.",
+  "term": {
+    "text": "A base model is an AI model trained only to predict the next word from huge amounts of text, before it is taught to follow instructions or chat. It is like a new hire who has read the whole library but has not yet been trained in how your team works.",
+    "word": "Base model"
+  },
+  "title": "AI Finds What People Miss",
+  "tldr": [
+    "A Cambridge AI flagged all 13 confirmed kidney cancers in scans from a UK screening trial of almost 4,000 people, though it still needs wider testing.",
+    "Amazon released Chronos-3, free forecasting models that can adjust a forecast when you describe an upcoming event in words.",
+    "Anthropic and OpenAI say their unreleased models found weaknesses in some internet encryption and are speeding up their move to newer standards."
+  ],
+  "tryThis": {
+    "steps": [
+      "Make up 12 months of sales figures for an imaginary product; do not use real company data.",
+      "Ask your AI assistant for a simple forecast of the next 3 months and to explain its method in two sentences.",
+      "Add one line of context, such as a large customer project starting in month 2, and ask it to update the forecast and say which numbers changed and why.",
+      "Check one of its calculations yourself and note whether the adjustment seems sensible."
+    ],
+    "title": "Steer a forecast with words"
+  }
+}
