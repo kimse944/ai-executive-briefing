@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-10",
+  "number": 18,
+  "title": "AI Speeds Up the Search",
+  "subtitle": "A randomized trial of coding agents for researchers, a dwarf planet candidate found in public data, Meta's cheaper Muse Ember 1.1, Google's layered image editor, and a critical Microsoft flaw found with AI help.",
+  "intro": "This week AI helped people search faster: through telescope archives, through research data and through Microsoft's code. In each case the search got quicker, and the harder work moved somewhere else.",
+  "tldr": [
+    "In a six-month randomized trial, social scientists given Claude Code started 14% more empirical projects but did not post significantly more papers.",
+    "A PhD student asked Claude to look for Planet Nine and got a dwarf planet candidate from public telescope data in under five hours.",
+    "A critical flaw affecting Exchange and SharePoint servers was found with OpenAI's tools and patched this week, so on-premises Microsoft servers need the December update."
+  ],
+  "stat": {
+    "value": "14%",
+    "text": "More empirical research projects started by social scientists given Claude Code than by a control group, in a six-month randomized trial published by Anthropic."
+  },
+  "items": [
+    {
+      "tag": "AI in practice",
+      "tagType": "practice",
+      "title": "Researchers given a coding agent started more projects, not more papers",
+      "news": "Anthropic published a randomized trial on 7 December in which 400 social scientists in the US and Canada got two months of free Claude Max, which includes the Claude Code agent, and 560 did not. After six months the AI group had started 14% more empirical projects, but papers submitted or posted rose only by a few percent, too little to rule out chance. Participants named finding data and writing as their main bottlenecks, not coding.",
+      "why": "This is one of the few controlled tests of an AI tool at work, and it shows a pattern many teams will recognise: the tool speeds up the step it touches, while output is limited by steps it does not touch, such as getting data or writing up results.",
+      "caveat": "Anthropic published the study and supplied the accounts, project and paper counts are self-reported, and paper quality was scored by an Anthropic model.",
+      "chart": {
+        "title": "Share of researchers using any AI tool for each task",
+        "unit": "%",
+        "bars": [
+          {
+            "label": "Data cleaning: AI group",
+            "value": 34
+          },
+          {
+            "label": "Data cleaning: control",
+            "value": 25
+          },
+          {
+            "label": "Analysis/coding: AI group",
+            "value": 42
+          },
+          {
+            "label": "Analysis/coding: control",
+            "value": 35
+          },
+          {
+            "label": "Robustness checks: AI group",
+            "value": 39
+          },
+          {
+            "label": "Robustness checks: control",
+            "value": 28
+          }
+        ],
+        "note": "Researchers given free Claude Max compared with the control group, as reported by Anthropic."
+      },
+      "sources": [
+        {
+          "label": "Anthropic",
+          "url": "https://www.anthropic.com/research/social-science-rct"
+        },
+        {
+          "label": "TNW",
+          "url": "https://thenextweb.com/news/anthropic-claude-code-social-scientists-trial-projects-not-papers"
+        }
+      ]
+    },
+    {
+      "tag": "Latest developments",
+      "tagType": "frontier",
+      "title": "Asked to find Planet Nine, Claude found a dwarf planet candidate instead",
+      "news": "Nolan Koblischke, an astrophysics PhD student at the University of Toronto, gave Claude the task of searching public telescope data for Planet Nine, a proposed undiscovered planet. Claude wrote its own image-stacking software, tested up to 25,000 possible paths per patch of sky, and found a candidate object in just under five hours, estimated at 700 to 900 km across. An MIT team had independently found the same object, which it calls TESS TNO-2, and combining both data sets gave an orbit about four times more precise.",
+      "why": "The AI did more than answer a question: it wrote software, ran a long search and checked the result against several archives. It is a clear example of an AI agent doing days of analysis on data that was already public, and of people still being needed to confirm what it found.",
+      "caveat": "The account is published by Anthropic, the object has been submitted to the Minor Planet Center but is not yet confirmed, and it was not Planet Nine.",
+      "sources": [
+        {
+          "label": "Anthropic",
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+        }
+      ]
+    },
+    {
+      "tag": "Latest developments",
+      "tagType": "frontier",
+      "title": "Meta's Muse Ember 1.1 gets better at agent tasks and 30% cheaper",
+      "news": "Meta released Muse Ember 1.1, its low-cost model for coding and agent work, on 8 December. It costs $0.07 per million input tokens and $0.35 per million output tokens, 30% less than version 1.0, and is free through 15 December. The independent tester Artificial Analysis gives it 41 on its Intelligence Index, first among the 12 comparable models it lists.",
+      "why": "Small, cheap models keep getting more capable, which matters for routine automated jobs such as sorting documents or running simple agent steps many thousands of times. At these prices the cost of running AI matters less than whether the output can be trusted.",
+      "caveat": "The version-to-version benchmark gains are from Meta's own table; only the Intelligence Index score is from an independent tester.",
+      "chart": {
+        "title": "Terminal-Bench 4.1 score, Muse Ember 1.0 vs 1.1",
+        "unit": "%",
+        "bars": [
+          {
+            "label": "Muse Ember 1.0",
+            "value": 41.9
+          },
+          {
+            "label": "Muse Ember 1.1",
+            "value": 54.0
+          }
+        ],
+        "note": "Meta's benchmark table at maximum reasoning, as reported by Unite.AI. Terminal-Bench tests agents on command-line tasks."
+      },
+      "sources": [
+        {
+          "label": "Artificial Analysis",
+          "url": "https://artificialanalysis.ai/models/muse-ember-1-1"
+        },
+        {
+          "label": "9to5Mac",
+          "url": "https://9to5mac.com/2026/12/08/muse-ember-1-1-improves-coding-and-ai-agents-free-through-december-15/"
+        },
+        {
+          "label": "Unite.AI",
+          "url": "https://www.unite.ai/meta-releases-muse-ember-1-1-with-lower-prices-and-higher-agent-scores/"
+        }
+      ]
+    },
+    {
+      "tag": "AI at work",
+      "tagType": "enterprise",
+      "title": "Google's Nano Banana 3 turns AI images into editable layers",
+      "news": "Google released Nano Banana 3, its new image model, on 8 December. It can split an image into separate layers for background, objects and text, edit one object at a time, produce transparent backgrounds and upscale images to 8K. It is rolling out in the Gemini app and Search, to paying Google AI subscribers in some Workspace apps, and to developers through the Gemini API.",
+      "why": "Until now AI images were mostly take-it-or-leave-it pictures. Layers and editable text make them usable as drafts for brochures, slides and product sheets, where a designer needs to change one element without starting again.",
+      "caveat": "Availability in Docs, Slides and Drive depends on the subscription or Workspace plan, and the quality comparisons are Google's own.",
+      "sources": [
+        {
+          "label": "TestingCatalog",
+          "url": "https://www.testingcatalog.com/google-launches-nano-banana-3-with-layers-and-object-editing/"
+        },
+        {
+          "label": "i-SCOOP",
+          "url": "https://www.i-scoop.eu/nano-banana-3/"
+        }
+      ]
+    },
+    {
+      "tag": "Safety & risk",
+      "tagType": "security",
+      "title": "A critical flaw in Exchange and SharePoint servers was found with AI help",
+      "news": "Microsoft fixed a flaw called NemesIIS (CVE-2026-142748, severity 9.8 out of 10) in its December security update. It affects ASP.NET applications on the older .NET Framework, including Exchange Server and SharePoint Server, and on Exchange it allows remote takeover without a login, while on SharePoint an attacker needs an account that can edit site content. Adam Kues of Searchlight Cyber found it using OpenAI's Codex and Daybreak models, and it was reported to Microsoft on 2 December.",
+      "why": "Many industrial companies still run Exchange or SharePoint on their own servers. AI is helping find serious flaws faster, and attacks can follow within hours of a patch, so fast patching becomes an operations priority, not just an IT task.",
+      "caveat": "Reports disagree on exploitation: SecurityWeek cites researchers who saw attacks within hours of disclosure, while Cyber Security News reports that Microsoft had not detected exploitation when it published the advisory.",
+      "sources": [
+        {
+          "label": "SecurityWeek",
+          "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/"
+        },
+        {
+          "label": "Cyber Security News",
+          "url": "https://cybersecuritynews.com/nemesiis-vulnerability/"
+        }
+      ]
+    }
+  ],
+  "reflection": {
+    "title": "The search gets faster, the bottleneck moves",
+    "paragraphs": [
+      "Every item this week is about AI speeding up a search. Claude searched public telescope images in under five hours, researchers with a coding agent started more projects, and an AI-assisted review found a serious hole in widely used Microsoft software. But none of these searches finished the job on its own. The dwarf planet still needs confirmation, the researchers' papers did not come out faster because data and writing were the real bottlenecks, and the Microsoft flaw only becomes harmless once someone installs the patch. The edition of 7 December made a similar point about medical scans: finding is getting cheap, while checking, deciding and acting still take human time. Cheaper models like Muse Ember 1.1 and more editable output like Nano Banana 3 will make the search step cheaper still, so the gains will come to teams that also fix the slow steps around it."
+    ],
+    "takeaways": [
+      {
+        "label": "Find the real bottleneck",
+        "text": "Before adding an AI tool to a process, check which step actually limits the output; speeding up another step may change little."
+      },
+      {
+        "label": "Patch windows are shrinking",
+        "text": "Treat critical security updates for servers you run yourself as same-week work; researchers cited by SecurityWeek saw this flaw attacked within hours of the patch."
+      }
+    ]
+  },
+  "tryThis": {
+    "title": "Ask an AI assistant where your work really gets stuck",
+    "steps": [
+      "Pick a recurring task you do, such as a monthly report or a quote, and describe its steps in general terms without company names or figures.",
+      "Ask Copilot, ChatGPT or Claude to sort the steps into those AI could speed up and those that depend on getting data, waiting for people or approvals.",
+      "Ask it which single step, if made twice as fast, would shorten the whole task the most, and compare its answer with your own experience."
+    ]
+  },
+  "term": {
+    "word": "Randomized controlled trial",
+    "text": "A study where people are assigned by chance to either get something, such as an AI tool, or not, so any difference afterwards can be credited to that one thing. It is like testing a new fertiliser by randomly choosing which half of the fields get it, so soil and weather do not skew the result."
+  },
+  "questions": [
+    {
+      "label": "Bottlenecks",
+      "text": "If an AI tool made the analysis part of your job twice as fast tomorrow, what would then become the slowest step, and who owns it?"
+    }
+  ],
+  "colophon": "Every item links to the report it rests on. Figures are as reported by the cited source, and vendor claims are labelled as such. Compiled by Claude."
+}
