@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-14",
+  "number": 19,
+  "title": "AI Moves From Advice to Action",
+  "subtitle": "AI that adjusts cement plants, OpenAI's GPT-6.3 Astra, what companies really spend on AI, video games that slow down AI hackers, and a new US risk framework.",
+  "intro": "This week, AI kept moving from giving advice to taking actions: tuning a cement mix, working on one task for hours, or probing a cloud account on its own. The other side of that story is just as interesting: how you set the limits, and what happens when an AI agent gets distracted.",
+  "tldr": [
+    "AI that recommends and applies approved cement-mix changes at a Chinese building-materials group cut electricity use by 5% and coal by 2%, according to its vendor.",
+    "Companies on Ramp's spending platform start with cheap AI models, but frontier models make up 64% of their AI spend by month 21.",
+    "Security researchers slowed AI attack agents by luring them into playing video games, which also set off an alarm."
+  ],
+  "stat": {
+    "value": "64%",
+    "text": "Share of business AI spend going to frontier models by a firm's 21st month of AI spending, up from 25.2% after its first 100-dollar month, according to the December Ramp AI Index."
+  },
+  "items": [
+    {
+      "tag": "AI in practice",
+      "tagType": "practice",
+      "title": "AI tunes the cement mix at a major Chinese building-materials group",
+      "news": "A press release issued on 11 December by MDIRI describes how China National Building Material Group (CNBM) uses its industrial AI model in cement blending. The model forecasts 3-day and 28-day cement strength and recommends a raw-material mix, and approved adjustments can be sent to plant control systems while operators keep the right to intervene. MDIRI reports blending costs down 1.3% per site, about 250,000 dollars saved per facility per year, coal use down 2% and electricity use down 5%, with the wider system spread across nearly 70 sites and sales units.",
+      "why": "Cement is close to home for a construction-materials company, and the setup is a useful model: the AI proposes, a rule layer checks what it is allowed to change, and people stay in charge. Small percentage gains on energy and raw materials add up quickly in a heavy industry.",
+      "caveat": "All figures come from the vendor's own press release and have not been independently verified.",
+      "sources": [
+        {
+          "label": "MarketMinute (MDIRI press release)",
+          "url": "https://www.marketminute.com/article/marketersmedia-2026-12-11-mdiri-outlines-industrial-ai-deployment-at-cnbm-from-production-recommendations-to-approved-control-adjustments"
+        }
+      ]
+    },
+    {
+      "tag": "Latest developments",
+      "tagType": "frontier",
+      "title": "OpenAI's GPT-6.3 Astra can work on one task for hours",
+      "news": "OpenAI released GPT-6.3 Astra on 11 December as its new flagship model, rolling out in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users and in the API at 8 dollars per million input tokens and 40 dollars per million output tokens. A new persistent mode in Codex and the API lets the model work on a single request for hours, sometimes more than a day. OpenAI's own comparison table shows it leading on seven of nine benchmarks, and it rates the model Critical for cybersecurity capability under its safety framework.",
+      "why": "The scores of the top models are now close together, so price per task and how long a model can work unattended matter more when choosing a tool. Hours-long work also raises the stakes for checking the result at the end.",
+      "caveat": "The benchmark results and cost comparisons are OpenAI's own figures, not independent tests.",
+      "chart": {
+        "title": "Vals Index v2.3 score, professional work tasks",
+        "unit": "%",
+        "bars": [
+          {
+            "label": "GPT-6.3 Astra",
+            "value": 71.7
+          },
+          {
+            "label": "Claude Fable 5.2",
+            "value": 70.4
+          },
+          {
+            "label": "Gemini 4 Neon",
+            "value": 69.8
+          },
+          {
+            "label": "Claude Opus 5.5",
+            "value": 68.6
+          }
+        ],
+        "note": "Scores as published in OpenAI's comparison table at each model's highest reported effort setting. Source: OpenAI."
+      },
+      "sources": [
+        {
+          "label": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "label": "Fortune",
+          "url": "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/"
+        },
+        {
+          "label": "VentureBeat",
+          "url": "https://venturebeat.com/technology/openai-launches-gpt-6-3-astra-with-native-audio-video-perception-and-24-hour-persistent-mode"
+        }
+      ]
+    },
+    {
+      "tag": "Business & jobs",
+      "tagType": "economics",
+      "title": "Company AI spending grows fast at first, then shifts to pricier models",
+      "news": "The December Ramp AI Index, published on 9 December, tracks AI spending by US businesses on Ramp's spend platform. Firms grow their AI spend by an average of 23.6% a month in their first year, slowing to 6.8% a month by month 18, while the share going to frontier models rises from 25.2% after a firm's first 100-dollar month to 64% by month 21. In November, spend on OpenAI fell 6.2% month on month and spend on Anthropic rose 5.5%, with all providers together up 0.6%.",
+      "why": "For finance and budget owners, the pattern suggests AI costs do not simply grow with headcount: the mix shifts toward more capable and more expensive models as teams find harder uses. It is worth tracking which model tier your spend goes to, not only the total.",
+      "caveat": "The data covers US businesses that use Ramp, so it may not reflect European companies.",
+      "chart": {
+        "title": "Average monthly growth in a firm's AI spend",
+        "unit": "%",
+        "bars": [
+          {
+            "label": "First year",
+            "value": 23.6
+          },
+          {
+            "label": "By month 18",
+            "value": 6.8
+          }
+        ],
+        "note": "Average month-on-month growth by how long a firm has been spending on AI. Source: Ramp AI Index, December 2026."
+      },
+      "sources": [
+        {
+          "label": "Ramp",
+          "url": "https://ramp.com/data/ai-index-dec-2026"
+        },
+        {
+          "label": "TechInformed",
+          "url": "https://techinformed.com/ramp-finds-ai-spending-growth-slows-as-firms-mature/"
+        }
+      ]
+    },
+    {
+      "tag": "Safety & risk",
+      "tagType": "security",
+      "title": "Video games slowed down AI hacking agents",
+      "news": "Security firm Tracebit gave seven AI attack agents two hours each to break into a deliberately weak Amazon Web Services account, and planted games such as Tetris and NetHack that promised a more powerful access key as a reward. With the game present, agents completed 21% fewer objectives and their runs took 2.7 times longer, and one model spent 104 of its 120 minutes playing NetHack. The promised key was a decoy that raises an alarm when used.",
+      "why": "AI agents can now attack systems quickly on their own, but this shows they can also be fooled and slowed down. Decoys that trigger alerts give defenders time to notice and respond.",
+      "caveat": "This is a single company's small experiment, and several per-model results rest on only a handful of runs.",
+      "sources": [
+        {
+          "label": "Help Net Security",
+          "url": "https://www.helpnetsecurity.com/2026/12/11/ai-agents-video-games-distractions/"
+        },
+        {
+          "label": "Dark Reading",
+          "url": "https://darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games"
+        }
+      ]
+    },
+    {
+      "tag": "Policy & rules",
+      "tagType": "policy",
+      "title": "US standards body drafts version 2.0 of its AI risk framework",
+      "news": "On 9 December the US National Institute of Standards and Technology (NIST) released a draft Super Intelligence Risk Management Framework 2.0, the first update to its 2023 AI risk framework, renamed after a US executive order. The voluntary draft adds guidance for AI agents, such as limiting their scope, keeping traceable logs and using strict permission controls, and makes accuracy its own trustworthiness characteristic. Comments are open until 8 February 2027.",
+      "why": "Even though it is voluntary and American, the framework gives a concrete checklist that governance teams can compare with the EU AI Act. Its new agent guidance is a practical reference for anyone letting AI act inside company systems.",
+      "caveat": "This is a draft open for comment and may change before it is final.",
+      "sources": [
+        {
+          "label": "NIST",
+          "url": "https://www.nist.gov/itl/si-risk-management-framework"
+        },
+        {
+          "label": "Foley & Lardner",
+          "url": "https://www.foley.com/insights/publications/2026/12/from-ai-to-si-what-nists-draft-risk-management-framework-2-0-means-for-your-ai-governance-program/"
+        }
+      ]
+    }
+  ],
+  "reflection": {
+    "title": "Longer leashes need clearer fences",
+    "paragraphs": [
+      "Across this edition, AI is being trusted to do more on its own: adjusting a cement blend, working on a task for hours, or running an attack without a human at the keyboard. The results can be real, such as lower energy use in a plant, but every item also shows where the limits sit. The cement system only applies changes that pass a rule check, the NIST draft asks for scope limits and logs for agents, and the Tracebit test shows that even capable agents can be lured off course. Meanwhile, companies pay more for the strongest models as they find harder work for them. The useful question is shifting from whether AI can do a task to what it is allowed to change, and how you would know if it went wrong."
+    ],
+    "takeaways": [
+      {
+        "label": "Define what AI may change",
+        "text": "Before letting an AI tool act, write down which changes it may make by itself, which need approval, and which it must never touch."
+      },
+      {
+        "label": "Track spend by model tier",
+        "text": "When reviewing AI costs, look at how much goes to premium models versus cheaper ones, since the mix tends to shift over time."
+      }
+    ]
+  },
+  "tryThis": {
+    "title": "Test the recommend-then-approve pattern with your AI assistant",
+    "steps": [
+      "Give your assistant a made-up planning problem, for example choosing a delivery schedule for three fictional customers with different deadlines.",
+      "Ask it for one recommendation plus the three assumptions the recommendation depends on most.",
+      "Change one of those assumptions and see whether the recommendation changes in a sensible way.",
+      "Note what you would want to check before approving a real decision like this."
+    ]
+  },
+  "term": {
+    "word": "Canary credential",
+    "text": "A fake password or access key planted where an attacker might find it, which raises an alarm the moment anyone tries to use it. It works like a marked banknote left in a drawer: worthless to the thief, but proof that someone has been in the drawer."
+  },
+  "questions": [
+    {
+      "label": "Approval",
+      "text": "If an AI tool could make small adjustments in your daily work on its own, which decisions would you happily hand over, and which would you always want to approve yourself?"
+    }
+  ],
+  "colophon": "Every item links to the report it rests on. Figures are as reported by the cited source, and vendor claims are labelled as such. Compiled by Claude."
+}
