@@ -1,0 +1,166 @@
+{
+  "colophon": "Every item links to the report it rests on. Figures are as reported by the cited source, and vendor claims are labelled as such. Compiled by Claude.",
+  "date": "2026-12-17",
+  "intro": "This week AI did more of the actual work: a claimed proof of a 33-year-old math problem, hours saved in labs, and an assistant that clicks through your computer for you. In almost every story, the interesting question was the same one: who checks the result, and how?",
+  "items": [
+    {
+      "caveat": "The manuscripts are not peer reviewed, and the prize rules require publication in a refereed journal and a waiting period of at least two years.",
+      "news": "On 14 December OpenAI posted four math manuscripts in its public GitHub repository, saying an unnamed internal AI model had proved Beal's Conjecture, a number theory problem from 1993 with a 1 million dollar prize. On 15 December MIT mathematician Andrew Sutherland ran checks on the proof's formal version, more than 176,000 lines of code in the Lean proof assistant, and the main checks passed. Sutherland noted that whether the formal statements say exactly what the papers claim is a separate question his checks do not settle.",
+      "sources": [
+        {
+          "label": "The Neuron",
+          "url": "https://www.theneuron.ai/news/openai-beal-conjecture-million-dollar-math-problem/"
+        },
+        {
+          "label": "Ultrathink",
+          "url": "https://ultrathink.ai/news/openai-beal-claim-passes-sutherland-lean-checks"
+        }
+      ],
+      "tag": "Latest developments",
+      "tagType": "frontier",
+      "title": "OpenAI claims an AI proof of a famous math problem, and the computer checks pass",
+      "why": "Machine-checkable proofs are a way to trust AI output without trusting the AI: software checks every step. That idea is starting to matter well beyond mathematics, wherever AI produces work too long for people to read line by line."
+    },
+    {
+      "caveat": "Time savings are self-reported, and the usage data covers only Google's own AI tools.",
+      "chart": {
+        "bars": [
+          {
+            "label": "Low-quality papers rising",
+            "value": 49
+          },
+          {
+            "label": "Nudged to safer problems",
+            "value": 38
+          },
+          {
+            "label": "Backlog of untested ideas",
+            "value": 37
+          },
+          {
+            "label": "Pursuing riskier work",
+            "value": 28
+          }
+        ],
+        "note": "Share of surveyed scientists agreeing with each statement, from the Google, Google DeepMind and MIT FutureTech study as reported by Let's Data Science and AI Understanding.",
+        "title": "What surveyed scientists say about AI in research",
+        "unit": "%"
+      },
+      "news": "In a 15 December update, Google, Google DeepMind and MIT FutureTech reported findings based on over 1 million Gemini science interactions, 185,000 agent workflows in Google's Antigravity tool and a survey of more than 1,600 scientists. Scientists using AI save an average of 8 hours a week, and AI now touches about 94% of scientific subfields. But half spend more than a quarter of the saved time verifying AI output, and 37% see a growing backlog of hypotheses they have not yet tested.",
+      "sources": [
+        {
+          "label": "Let's Data Science",
+          "url": "https://letsdatascience.com/news/google-and-mit-futuretech-map-how-scientists-use-ai-df4b1037"
+        },
+        {
+          "label": "AI Understanding",
+          "url": "https://aiunderstanding.org/news/google-deepmind-and-mit-publish-large-scale-study-of-how-scientists-use-ai"
+        }
+      ],
+      "tag": "AI in practice",
+      "tagType": "practice",
+      "title": "Scientists save about 8 hours a week with AI, then spend part of it checking",
+      "why": "This is one of the largest measurements yet of AI in real knowledge work, and the pattern will look familiar in any office: drafting gets faster, while checking and real-world testing become the new bottleneck."
+    },
+    {
+      "caveat": "Speed figures come from OpenAI's own benchmarks, and Windows support has no release date.",
+      "news": "OpenAI launched Skydive on 14 December in the ChatGPT desktop app for macOS, for Pro users outside the EEA, the UK and Switzerland and for Business Premium users. You describe a task by voice or text, and ChatGPT clicks and types through your apps, often starting before you finish speaking. OpenAI says benchmark tasks now take about two minutes instead of 11 with its previous computer-use system, at similar accuracy, and moving your own mouse takes back control.",
+      "sources": [
+        {
+          "label": "Digital Trends",
+          "url": "https://digitaltrends.com/computing/openai-reveals-skydive-a-new-tool-to-let-chatgpt-control-your-computer-faster-than-a-human"
+        },
+        {
+          "label": "Interesting Engineering",
+          "url": "https://interestingengineering.com/ai-robotics/openai-skydive-chatgpt-desktop-control"
+        },
+        {
+          "label": "OpenAI (ChatGPT help docs)",
+          "url": "https://learn.chatgpt.com/docs/features/skydive"
+        }
+      ],
+      "tag": "AI at work",
+      "tagType": "enterprise",
+      "title": "OpenAI's Skydive lets ChatGPT drive your Mac by voice",
+      "why": "At launch the Pro version is not offered in the EEA, the UK or Switzerland, though Business Premium users there can use it. Assistants that work inside any app, not just a chat window, will raise practical questions about which programs and data they should be allowed to touch."
+    },
+    {
+      "caveat": "This is the AI company's own research, and the authors note that tech and finance were already growing faster before ChatGPT and that their start date was partly chosen after looking at the data.",
+      "news": "Anthropic's Economic Index report of 15 December finds that in the most AI-exposed quarter of US industries, annual productivity growth has sped up by 6 percentage points more than elsewhere since 2025. Productivity in AI-exposed industries is up more than 20% since late 2022, against 3% in less exposed ones. The authors see no visible effect on wages or unemployment so far, though junior employment has fallen more in exposed occupations.",
+      "sources": [
+        {
+          "label": "Let's Data Science",
+          "url": "https://letsdatascience.com/news/anthropic-economic-index-finds-faster-productivity-growth-in-86527b24"
+        }
+      ],
+      "tag": "Business & jobs",
+      "tagType": "economics",
+      "title": "AI-exposed industries are getting more productive, but pay and jobs have not moved yet",
+      "why": "It is early evidence that AI gains are showing up in output statistics, not only in surveys. It also shows how hard it is to separate AI from other causes, which matters when your own company tries to measure the payoff."
+    },
+    {
+      "caveat": "The AI-driven label is Allstate's own assessment, it has not named the attackers, and the full scope is not yet known.",
+      "news": "In a US regulatory filing on 15 December, insurer Allstate said it now believes AI-driven cyberattacks hit its systems, with suspicious activity starting on 18 November. To contain it, Allstate took applications offline and suspended access to some systems, which disrupted customer service, agent support and new sales for weeks. It has not said whether customer data was exposed and does not expect a material financial impact.",
+      "sources": [
+        {
+          "label": "BleepingComputer",
+          "url": "https://www.bleepingcomputer.com/news/security/allstate-blames-service-disruptions-on-ai-driven-cyberattacks/"
+        },
+        {
+          "label": "Help Net Security",
+          "url": "https://www.helpnetsecurity.com/2026/12/16/allstate-ai-driven-cyberattacks-outage/"
+        }
+      ],
+      "tag": "Safety & risk",
+      "tagType": "security",
+      "title": "Allstate says AI-driven cyberattacks caused its November outage",
+      "why": "Earlier editions covered AI hacking agents in test labs. This is a large company telling regulators it believes it was hit by them, and much of the visible disruption came from the shutdown needed to contain it."
+    }
+  ],
+  "number": 20,
+  "questions": [
+    {
+      "label": "Checking",
+      "text": "If AI saved you a day a week, how much of that day should go to checking its work, and who should decide?"
+    }
+  ],
+  "reflection": {
+    "paragraphs": [
+      "This week's stories share one pattern: AI is producing more finished work, from a 176,000-line proof to hours of lab tasks to clicks on a desktop, and the scarce part is now checking it. The math claim is persuasive because software checked every step, yet even that leaves open whether the right question was answered. Scientists save a day a week but give part of it back to verification, productivity data looks promising while its causes stay uncertain, and on the risk side attackers get the same speed. It continues the thread from 3 December, when AI started writing the first draft: the value moves to whoever can judge the result well and quickly."
+    ],
+    "takeaways": [
+      {
+        "label": "Budget time for checking",
+        "text": "When you estimate time saved by AI, subtract the time someone needs to verify the output, or the savings will look better on paper than in practice."
+      },
+      {
+        "label": "Plan for the shutdown",
+        "text": "Know which systems your team could work without for a week, because containing an attack can be as disruptive as the attack itself."
+      }
+    ],
+    "title": "Doing is getting cheap, checking is not"
+  },
+  "stat": {
+    "text": "Average time AI-using scientists say they save each week, in a study by Google, Google DeepMind and MIT FutureTech reported by Let's Data Science.",
+    "value": "8 hours"
+  },
+  "subtitle": "OpenAI's claimed proof of a famous math problem, how scientists really use AI, ChatGPT taking over the Mac, new data on AI and productivity, and Allstate's AI-driven outage.",
+  "term": {
+    "text": "A proof assistant, such as Lean, is software that checks every logical step of a mathematical proof written in a special code. It works like a strict spellchecker for logic: it cannot tell you whether you asked the right question, but it will not let a wrong step through.",
+    "word": "Proof assistant"
+  },
+  "title": "Who Checks the Machine's Work?",
+  "tldr": [
+    "OpenAI says an internal AI model proved Beal's Conjecture, and an MIT mathematician's computer checks of the formal proof passed, but it is not yet peer reviewed.",
+    "Scientists who use AI save about 8 hours a week, but half spend more than a quarter of that time checking AI output, according to a Google study.",
+    "Allstate told US regulators it now believes AI-driven cyberattacks caused its weeks of outages from mid-November."
+  ],
+  "tryThis": {
+    "steps": [
+      "Ask an AI assistant a factual question about a public topic in your field, such as a recent industry trend.",
+      "Ask it to list each claim in its answer and say how you could check each one.",
+      "Check two of the claims yourself using public sources, and note how long the checking took compared with reading the answer."
+    ],
+    "title": "Make your AI assistant show how to check its answer"
+  }
+}
