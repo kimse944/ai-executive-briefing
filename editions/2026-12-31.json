@@ -1,0 +1,178 @@
+{
+ "date": "2026-12-31",
+ "number": 24,
+ "title": "The Time Was in the Waiting",
+ "subtitle": "NGK cuts kiln planning from hours to minutes, Telegram shrinks speech recognition to phone size, Netflix finds where its machine learning time really went, AI-assisted attackers hit Chinese payment links, and code from two Gemini models is stolen.",
+ "intro": "The last edition of 2026 has a quiet lesson running through it: the biggest gains often come from removing waiting and handoffs, not from a smarter model. The same is true for attackers, who are using AI to find the shortest path to a company's money.",
+ "tldr": [
+  "NGK says an optimization system cut kiln-loading planning at one site from about three hours to 10 minutes.",
+  "Netflix sped up its machine learning pipeline about nine times mostly by cutting waiting, since only 39% of the old turnaround was computing.",
+  "Attackers used AI tools to break into company finance systems in China and send payments through direct bank links, so payment approvals matter more than ever."
+ ],
+ "stat": {
+  "value": "95%",
+  "text": "The reduction in kiln-loading planning time NGK reports at its Chita site, from about three hours to 10 minutes per placement, according to NGK's press release."
+ },
+ "items": [
+  {
+   "tag": "AI in practice",
+   "tagType": "practice",
+   "title": "NGK cuts kiln-loading planning from about three hours to 10 minutes",
+   "news": "Japanese ceramics maker NGK said on 24 December that a new system now decides how products are placed inside firing kilns at its Chita site in Aichi, where it has run since October 2026. Planning time per placement fell from about three hours to 10 minutes, a cut of about 95%, because drawing the layout now takes minutes and about two hours of coordination between departments is no longer needed. The system uses mathematical optimization and encodes rules from experienced staff, such as grouping parts of the same size and putting parts that need special fixtures in suitable positions.",
+   "why": "Loading a kiln well is a puzzle many building-materials plants solve by hand, often with knowledge held by a few experts. NGK says less experienced staff can now make the plans, which turns expert know-how into something the whole site can use.",
+   "caveat": "The figures are company-reported, and the release gives no data on fuel use or output.",
+   "sources": [
+    {
+     "label": "NGK (Mynewsdesk)",
+     "url": "https://www.mynewsdesk.com/ngk/pressreleases/ngk-develops-ai-based-system-to-optimize-product-placement-in-firing-kilns-3491058"
+    },
+    {
+     "label": "Dempa Shimbun Digital",
+     "url": "https://dempa-digital.com/article/734942"
+    }
+   ]
+  },
+  {
+   "tag": "Latest developments",
+   "tagType": "frontier",
+   "title": "Telegram releases speech recognition small enough to run offline on a phone",
+   "news": "Telegram has open-sourced TinyASR, a family of speech-to-text models covering 75 languages, at about 30 to 38 MiB per language. The models run on phones, desktops and in browsers without sending audio to the cloud. On the English portion of the FLEURS benchmark, Telegram reports a word error rate of 7.77%, ahead of OpenAI's small Whisper Tiny and Base models but behind Whisper Small and Apple's English speech system. Telegram says TinyASR beats Apple's and Google's on-device systems in most other languages it tested.",
+   "why": "Transcription that runs on the device keeps audio from meetings, calls or site walk-throughs off outside servers. It shows that useful AI no longer always needs a large model or a data centre.",
+   "caveat": "The benchmark figures are Telegram's own, and the reports do not list all 75 languages, so it is unclear whether Nordic languages are included.",
+   "chart": {
+    "title": "Word error rate on the FLEURS speech benchmark, English (lower is better)",
+    "unit": "%",
+    "bars": [
+     {
+      "label": "Whisper Tiny",
+      "value": 14.15
+     },
+     {
+      "label": "Whisper Base",
+      "value": 11.67
+     },
+     {
+      "label": "Telegram TinyASR",
+      "value": 7.77
+     },
+     {
+      "label": "Apple Speech (English)",
+      "value": 7.43
+     },
+     {
+      "label": "Whisper Small",
+      "value": 6.69
+     }
+    ],
+    "note": "English error rates as reported by Telegram and listed by Analytics India Magazine."
+   },
+   "sources": [
+    {
+     "label": "Analytics India Magazine",
+     "url": "https://analyticsindiamag.com/ai-news/telegram-just-open-sourced-a-family-of-tiny-speech-models"
+    },
+    {
+     "label": "Voice AI Space",
+     "url": "https://www.voiceaispace.com/articles/telegram-tinyasr-on-device-speech-recognition"
+    },
+    {
+     "label": "AlphaSignal",
+     "url": "https://alphasignal.ai/model/telegram-s-tinyasr-beats-apple-and-google-at-on-device-speech-in-75-languages"
+    }
+   ]
+  },
+  {
+   "tag": "Analytics lens",
+   "tagType": "analytics",
+   "title": "Netflix speeds up its machine learning about nine times, mostly by cutting waiting",
+   "news": "Netflix engineers describe rebuilding the platform that runs machine learning models over every new title to suggest artwork frames, clips, tags and synopses. For a 45 to 60 minute episode, the median time from file delivery to usable results fell from 9 hours 10 minutes to about one hour, and the slowest 5% of runs fell from nearly 25 hours to 1 hour 18 minutes. Only 3 hours 35 minutes of the old median was actual computing; shorter waits between steps account for roughly two-thirds of the time saved.",
+   "why": "Many data pipelines and monthly reports are slow for the same reason: jobs sit in queues and wait for each other. Measuring waiting time separately from processing time often shows where the real gain is.",
+   "caveat": "The figures are Netflix's own, reported here through a secondary write-up of its engineering blog post.",
+   "sources": [
+    {
+     "label": "RuntimeWire",
+     "url": "https://runtimewire.com/article/netflix-rewrite-cuts-median-wait-for-artwork-candidates-to-about-20-minutes"
+    }
+   ]
+  },
+  {
+   "tag": "Safety & risk",
+   "tagType": "security",
+   "title": "AI-assisted attackers send payments through Chinese companies' direct bank links",
+   "news": "Caixin reported on 26 December that attackers reached settlement accounts linked to more than 50 third-party payment firms in China, with at least one company losing several million yuan. They broke into finance and office software, mostly from Kingdee and Yonyou, and altered it to send transfer orders through direct connections to banks that skip the normal online-banking login. Security firm 360 traced the attacks to an AI-powered platform behind more than 100 attack operations, and some banks are now adding checks for new payees, limiting overnight transfers and tightening payment limits.",
+   "why": "Many companies connect their finance systems straight to their banks to save time. This case shows that such links need the same second approval, payee lists and limits as a person logging in.",
+   "caveat": "China Daily notes it is still unclear how many companies lost money or exactly what role AI played.",
+   "sources": [
+    {
+     "label": "SiliconANGLE",
+     "url": "https://siliconangle.com/2026/12/27/more-than-50-chinese-payment-firms-targeted-by-hackers-using-ai-tools/"
+    },
+    {
+     "label": "Insurance Journal (Bloomberg)",
+     "url": "https://www.insurancejournal.com/news/international/2026/12/28/897120.htm"
+    },
+    {
+     "label": "China Daily",
+     "url": "https://www.chinadaily.com.cn/a/202612/28/WS6b3278bde4b03ebf851a4d85.html"
+    }
+   ]
+  },
+  {
+   "tag": "Safety & risk",
+   "tagType": "security",
+   "title": "Code from two of Google's Gemini models is stolen over Christmas",
+   "news": "Google disclosed on 29 December that an outside attacker exploited a vulnerability involving an employee credential on 24 and 25 December and stole code from its Gemini 4 Hydrogen and Gemini 4 Carbon models. The break-in hit a standalone cloud testing environment, and Google says it found no signs of model tampering, insider involvement or access to customer, user or training data. Alphabet also reported the incident to the US Securities and Exchange Commission and is working with law enforcement.",
+   "why": "Even the best-resourced AI companies can be breached through a single login. For any company, the lesson is that test and development environments need the same access controls as production systems.",
+   "caveat": "Google has not said whether the stolen files included model weights, the trained core of a model.",
+   "sources": [
+    {
+     "label": "The Hacker News",
+     "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html"
+    },
+    {
+     "label": "Gizmodo",
+     "url": "https://gizmodo.com/two-of-googles-most-powerful-ai-models-were-hacked-over-christmas-2000858369"
+    },
+    {
+     "label": "ABC News (Australia)",
+     "url": "https://www.abc.net.au/news/2026-12-30/stolen-google-gemini-ai-hydrogen-carbon-codes-warning/107545856"
+    }
+   ]
+  }
+ ],
+ "reflection": {
+  "title": "Speed comes from removing the waits",
+  "paragraphs": [
+   "The two clearest wins this week did not come from a new frontier model. NGK removed hours of drawing and back-and-forth between departments, and Netflix found that most of its pipeline time was spent waiting rather than computing. Telegram's speech models point the same way: a small model that runs where the work happens can be good enough. The risks follow the same logic in reverse. Attackers in China went for the shortcut companies built for themselves, the direct link between finance software and the bank, and the Gemini theft started with one employee credential. As on 28 December, when an aluminium plant used AI to time its batteries within set limits, the value comes from putting AI inside a well-understood process with clear rules and checks."
+  ],
+  "takeaways": [
+   {
+    "label": "Measure the waiting",
+    "text": "Before buying a faster tool for a slow process, time how long each step actually works and how long it sits waiting for the next one."
+   },
+   {
+    "label": "Check automated payment links",
+    "text": "Ask finance whether payments sent automatically from business systems still need a second approval, a list of known payees and a daily limit."
+   }
+  ]
+ },
+ "tryThis": {
+  "title": "Ask your AI assistant to find the waiting in one routine process",
+  "steps": [
+   "Pick a recurring task you know well, such as a monthly report or an order approval, and list its steps with rough times, leaving out names, customers and figures.",
+   "Ask your AI assistant to split each step into working time and waiting time and to show which handoffs cause the most delay.",
+   "Ask it to suggest two changes that remove waiting without adding new software, then judge whether they would work in your team."
+  ]
+ },
+ "term": {
+  "word": "Mathematical optimization",
+  "text": "A method that finds the best option allowed by a set of rules, such as which parts may sit next to each other in a kiln. It is like a fast planner who works out a dinner seating plan that breaks none of the hosts' rules."
+ },
+ "questions": [
+  {
+   "label": "Hidden waits",
+   "text": "Which process in your area feels slow because people or systems wait for each other, rather than because the work itself takes long?"
+  }
+ ],
+ "colophon": "Every item links to the report it rests on. Figures are as reported by the cited source, and vendor claims are labelled as such. Compiled by Claude."
+}
